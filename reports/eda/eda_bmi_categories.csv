@@ -1,0 +1,5 @@
+code_imc,categorie_imc,effectif,pourcentage,pct_diabete,pct_cardiovasculaire,pct_hypertension,nb_maladies_moy
+1,Insuffisance pondérale (< 18.5),369,1.53,5.0,6.91,26.03,1.31
+2,Poids normal (18.5 - 24.9),7166,29.69,5.98,5.99,26.35,1.06
+3,Surpoids (25.0 - 29.9),8615,35.70,12.67,7.98,40.81,1.21
+4,Obésité (>= 30.0),7983,33.08,21.6,9.1,51.88,1.52

@@ -1,0 +1,7 @@
+{
+  "raw_parquet_size_mb": 38.57,
+  "clean_parquet_size_mb": 1.08,
+  "size_reduction_pct": 97.21,
+  "parquet_write_seconds": 11.23,
+  "clean_parquet_count_seconds": 0.7
+}

@@ -1,0 +1,268 @@
+{
+  "generated_at_utc": "2026-12-24T14:47:39.776327+00:00",
+  "duration_seconds": 59.27,
+  "kpis": {
+    "total_repondants": 26444,
+    "imc_moyen": 28.47,
+    "jours_sante_physique_moy": 4.3,
+    "jours_sante_mentale_moy": 4.46,
+    "verres_alcool_semaine_moy": 2.92,
+    "nb_moyen_maladies_chroniques": 1.25,
+    "pct_au_moins_1_maladie": 62.21,
+    "pct_multimorbidite": 33.64,
+    "pct_diabete": 13.48,
+    "pct_maladie_cardiovasculaire": 7.56,
+    "pct_sedentarite": 21.11,
+    "pct_fumeurs_actuels": 9.89
+  },
+  "queries_executed": [
+    {
+      "id": "kpi_globaux",
+      "title": "Indicateurs clés globaux (KPI)",
+      "description": "Vue synthétique de l'échantillon BRFSS 2023 après nettoyage.",
+      "sql": "SELECT\n        COUNT(*) AS total_repondants,\n        ROUND(AVG(BMI), 2) AS imc_moyen,\n        ROUND(AVG(PHYSHLTH), 2) AS jours_sante_physique_moy,\n        ROUND(AVG(MENTHLTH), 2) AS jours_sante_mentale_moy,\n        ROUND(AVG(DRINKS_PER_WEEK), 2) AS verres_alcool_semaine_moy,\n        ROUND(AVG(CHRONIC_COUNT), 2) AS nb_moyen_maladies_chroniques,\n        ROUND(100.0 * AVG(CAST(ANY_CHRONIC AS DOUBLE)), 2) AS pct_au_moins_1_maladie,\n        ROUND(100.0 * AVG(CAST(MULTI_MORBIDITY AS DOUBLE)), 2) AS pct_multimorbidite,\n        ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n        ROUND(100.0 * AVG(CAST(CHD_MI_BIN AS DOUBLE)), 2) AS pct_maladie_cardiovasculaire,\n        ROUND(100.0 * AVG(CASE WHEN _TOTINDA = 2 THEN 1.0 ELSE 0.0 END), 2) AS pct_sedentarite,\n        ROUND(100.0 * AVG(CASE WHEN _SMOKER3 IN (1, 2) THEN 1.0 ELSE 0.0 END), 2) AS pct_fumeurs_actuels\n    FROM brfss",
+      "rows": 1,
+      "csv_file": "kpi_globaux.csv"
+    },
+    {
+      "id": "dist_genhlth",
+      "title": "Distribution de l'état de santé général déclaré",
+      "description": "Répartition des répondants selon la perception de leur santé.",
+      "sql": "SELECT\n                GENHLTH AS code_sante,\n                GENHLTH_LABEL AS sante_generale,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pourcentage,\n                ROUND(AVG(BMI), 2) AS imc_moyen,\n                ROUND(AVG(PHYSHLTH), 2) AS jours_phys_moy\n            FROM brfss\n            WHERE GENHLTH IS NOT NULL\n            GROUP BY GENHLTH, GENHLTH_LABEL\n            ORDER BY GENHLTH",
+      "rows": 5,
+      "csv_file": "dist_genhlth.csv"
+    },
+    {
+      "id": "prevalence_maladies",
+      "title": "Prévalence des maladies chroniques déclarées",
+      "description": "Comparaison des fréquences déclarées pour les principales maladies chroniques.",
+      "sql": "SELECT * FROM (\nSELECT 'Diabète déclaré' AS maladie, 'DIABETE4' AS variable_cdc, SUM(CASE WHEN DIABETES_BIN = 1 THEN 1 ELSE 0 END) AS cas_oui, COUNT(DIABETES_BIN) AS reponses_valides, ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Infarctus du myocarde' AS maladie, 'CVDINFR4' AS variable_cdc, SUM(CASE WHEN CVDINFR4 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CVDINFR4 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CVDINFR4 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CVDINFR4 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Maladie coronarienne / Angine' AS maladie, 'CVDCRHD4' AS variable_cdc, SUM(CASE WHEN CVDCRHD4 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CVDCRHD4 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CVDCRHD4 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CVDCRHD4 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'AVC' AS maladie, 'CVDSTRK3' AS variable_cdc, SUM(CASE WHEN CVDSTRK3 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CVDSTRK3 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CVDSTRK3 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CVDSTRK3 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Asthme' AS maladie, 'ASTHMA3' AS variable_cdc, SUM(CASE WHEN ASTHMA3 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN ASTHMA3 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN ASTHMA3 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN ASTHMA3 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Cancer de la peau' AS maladie, 'CHCSCNC1' AS variable_cdc, SUM(CASE WHEN CHCSCNC1 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CHCSCNC1 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CHCSCNC1 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CHCSCNC1 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Autre cancer' AS maladie, 'CHCOCNC1' AS variable_cdc, SUM(CASE WHEN CHCOCNC1 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CHCOCNC1 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CHCOCNC1 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CHCOCNC1 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'BPCO / Bronchite chronique' AS maladie, 'CHCCOPD3' AS variable_cdc, SUM(CASE WHEN CHCCOPD3 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CHCCOPD3 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CHCCOPD3 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CHCCOPD3 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Arthrite' AS maladie, 'HAVARTH4' AS variable_cdc, SUM(CASE WHEN HAVARTH4 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN HAVARTH4 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN HAVARTH4 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN HAVARTH4 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Trouble dépressif' AS maladie, 'ADDEPEV3' AS variable_cdc, SUM(CASE WHEN ADDEPEV3 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN ADDEPEV3 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN ADDEPEV3 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN ADDEPEV3 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\nUNION ALL\nSELECT 'Maladie rénale' AS maladie, 'CHCKDNY2' AS variable_cdc, SUM(CASE WHEN CHCKDNY2 = 1 THEN 1 ELSE 0 END) AS cas_oui, SUM(CASE WHEN CHCKDNY2 IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, ROUND(100.0 * SUM(CASE WHEN CHCKDNY2 = 1 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN CHCKDNY2 IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct FROM brfss\n) ORDER BY prevalence_pct DESC",
+      "rows": 11,
+      "csv_file": "prevalence_maladies.csv"
+    },
+    {
+      "id": "eda_par_age",
+      "title": "Indicateurs de santé par tranche d'âge",
+      "description": "Évolution des indicateurs de santé selon l'âge.",
+      "sql": "SELECT\n                _AGEG5YR AS code_age,\n                AGE_GROUP_LABEL AS tranche_age,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(CHD_MI_BIN AS DOUBLE)), 2) AS pct_cardiovasculaire,\n                ROUND(100.0 * AVG(CASE WHEN HAVARTH4 = 1 THEN 1.0 WHEN HAVARTH4 = 2 THEN 0.0 END), 2) AS pct_arthrite,\n                ROUND(100.0 * AVG(CASE WHEN ADDEPEV3 = 1 THEN 1.0 WHEN ADDEPEV3 = 2 THEN 0.0 END), 2) AS pct_depression,\n                ROUND(100.0 * AVG(CAST(MULTI_MORBIDITY AS DOUBLE)), 2) AS pct_multimorbidite,\n                ROUND(AVG(BMI), 2) AS imc_moyen\n            FROM brfss\n            WHERE _AGEG5YR IS NOT NULL\n            GROUP BY _AGEG5YR, AGE_GROUP_LABEL\n            ORDER BY _AGEG5YR",
+      "rows": 13,
+      "csv_file": "eda_par_age.csv"
+    },
+    {
+      "id": "eda_par_sexe",
+      "title": "Comparaison démographique par sexe",
+      "description": "Comparaison descriptive des indicateurs de santé et habitudes de vie.",
+      "sql": "SELECT\n                _SEX AS code_sexe,\n                SEX_LABEL AS sexe,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(CHD_MI_BIN AS DOUBLE)), 2) AS pct_cardiovasculaire,\n                ROUND(100.0 * AVG(CASE WHEN ASTHMA3 = 1 THEN 1.0 WHEN ASTHMA3 = 2 THEN 0.0 END), 2) AS pct_asthme,\n                ROUND(100.0 * AVG(CASE WHEN ADDEPEV3 = 1 THEN 1.0 WHEN ADDEPEV3 = 2 THEN 0.0 END), 2) AS pct_depression,\n                ROUND(100.0 * AVG(CASE WHEN HAVARTH4 = 1 THEN 1.0 WHEN HAVARTH4 = 2 THEN 0.0 END), 2) AS pct_arthrite,\n                ROUND(100.0 * AVG(CASE WHEN _TOTINDA = 2 THEN 1.0 WHEN _TOTINDA = 1 THEN 0.0 END), 2) AS pct_sedentaire,\n                ROUND(AVG(BMI), 2) AS imc_moyen,\n                ROUND(AVG(MENTHLTH), 2) AS jours_mentaux_moy\n            FROM brfss\n            WHERE _SEX IS NOT NULL\n            GROUP BY _SEX, SEX_LABEL\n            ORDER BY _SEX",
+      "rows": 2,
+      "csv_file": "eda_par_sexe.csv"
+    },
+    {
+      "id": "eda_par_education",
+      "title": "Association niveau d'éducation et indicateurs de santé",
+      "description": "Comparaison descriptive sans interprétation causale.",
+      "sql": "SELECT\n                _EDUCAG AS code_education,\n                EDUCATION_LABEL AS niveau_education,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(MULTI_MORBIDITY AS DOUBLE)), 2) AS pct_multimorbidite,\n                ROUND(100.0 * AVG(CASE WHEN GENHLTH IN (4, 5) THEN 1.0 WHEN GENHLTH BETWEEN 1 AND 3 THEN 0.0 END), 2) AS pct_sante_passable_mauvaise,\n                ROUND(100.0 * AVG(CASE WHEN _SMOKER3 IN (1, 2) THEN 1.0 WHEN _SMOKER3 IN (3, 4) THEN 0.0 END), 2) AS pct_fumeurs,\n                ROUND(AVG(BMI), 2) AS imc_moyen\n            FROM brfss\n            WHERE _EDUCAG IS NOT NULL\n            GROUP BY _EDUCAG, EDUCATION_LABEL\n            ORDER BY _EDUCAG",
+      "rows": 4,
+      "csv_file": "eda_par_education.csv"
+    },
+    {
+      "id": "eda_par_revenu",
+      "title": "Association tranche de revenu et indicateurs de santé",
+      "description": "Répartition descriptive selon le revenu annuel du foyer.",
+      "sql": "SELECT\n                _INCOMG1 AS code_revenu,\n                INCOME_LABEL AS tranche_revenu,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(MULTI_MORBIDITY AS DOUBLE)), 2) AS pct_multimorbidite,\n                ROUND(100.0 * AVG(CASE WHEN MEDCOST1 = 1 THEN 1.0 WHEN MEDCOST1 = 2 THEN 0.0 END), 2) AS pct_renoncement_cout,\n                ROUND(100.0 * AVG(CASE WHEN GENHLTH IN (4, 5) THEN 1.0 WHEN GENHLTH BETWEEN 1 AND 3 THEN 0.0 END), 2) AS pct_sante_passable_mauvaise,\n                ROUND(AVG(MENTHLTH), 2) AS jours_mentaux_moy\n            FROM brfss\n            WHERE _INCOMG1 IS NOT NULL\n            GROUP BY _INCOMG1, INCOME_LABEL\n            ORDER BY _INCOMG1",
+      "rows": 7,
+      "csv_file": "eda_par_revenu.csv"
+    },
+    {
+      "id": "eda_tabagisme",
+      "title": "Associations entre statut tabagique et maladies chroniques",
+      "description": "Taux observés selon le statut tabagique.",
+      "sql": "SELECT\n                _SMOKER3 AS code_tabac,\n                SMOKER_LABEL AS statut_tabac,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CASE WHEN CHCCOPD3 = 1 THEN 1.0 WHEN CHCCOPD3 = 2 THEN 0.0 END), 2) AS pct_bpco,\n                ROUND(100.0 * AVG(CAST(CHD_MI_BIN AS DOUBLE)), 2) AS pct_cardiovasculaire,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CASE WHEN ADDEPEV3 = 1 THEN 1.0 WHEN ADDEPEV3 = 2 THEN 0.0 END), 2) AS pct_depression,\n                ROUND(AVG(CHRONIC_COUNT), 2) AS nb_maladies_moy\n            FROM brfss\n            WHERE _SMOKER3 IS NOT NULL\n            GROUP BY _SMOKER3, SMOKER_LABEL\n            ORDER BY _SMOKER3",
+      "rows": 4,
+      "csv_file": "eda_tabagisme.csv"
+    },
+    {
+      "id": "eda_activite_physique",
+      "title": "Associations entre activité physique et indicateurs de santé",
+      "description": "Comparaison descriptive des répondants actifs et sédentaires.",
+      "sql": "SELECT\n                _TOTINDA AS code_activite,\n                EXER_LABEL AS activite_physique,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(CHD_MI_BIN AS DOUBLE)), 2) AS pct_cardiovasculaire,\n                ROUND(100.0 * AVG(CASE WHEN ADDEPEV3 = 1 THEN 1.0 WHEN ADDEPEV3 = 2 THEN 0.0 END), 2) AS pct_depression,\n                ROUND(100.0 * AVG(CASE WHEN GENHLTH IN (4, 5) THEN 1.0 WHEN GENHLTH BETWEEN 1 AND 3 THEN 0.0 END), 2) AS pct_sante_passable_mauvaise,\n                ROUND(AVG(BMI), 2) AS imc_moyen,\n                ROUND(AVG(PHYSHLTH), 2) AS jours_phys_moy\n            FROM brfss\n            WHERE _TOTINDA IS NOT NULL\n            GROUP BY _TOTINDA, EXER_LABEL\n            ORDER BY _TOTINDA",
+      "rows": 2,
+      "csv_file": "eda_activite_physique.csv"
+    },
+    {
+      "id": "eda_alcool_binge",
+      "title": "Associations entre binge drinking et indicateurs déclarés",
+      "description": "Comparaison descriptive selon la déclaration de binge drinking.",
+      "sql": "SELECT\n                _RFBING6 AS code_binge,\n                BINGE_DRINK_LABEL AS binge_drinking,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CASE WHEN ADDEPEV3 = 1 THEN 1.0 WHEN ADDEPEV3 = 2 THEN 0.0 END), 2) AS pct_depression,\n                ROUND(100.0 * AVG(CASE WHEN _SMOKER3 IN (1, 2) THEN 1.0 WHEN _SMOKER3 IN (3, 4) THEN 0.0 END), 2) AS pct_fumeurs,\n                ROUND(AVG(MENTHLTH), 2) AS jours_mentaux_moy,\n                ROUND(AVG(PHYSHLTH), 2) AS jours_phys_moy,\n                ROUND(AVG(CHRONIC_COUNT), 2) AS nb_maladies_moy\n            FROM brfss\n            WHERE _RFBING6 IS NOT NULL\n            GROUP BY _RFBING6, BINGE_DRINK_LABEL\n            ORDER BY _RFBING6",
+      "rows": 2,
+      "csv_file": "eda_alcool_binge.csv"
+    },
+    {
+      "id": "eda_bmi_categories",
+      "title": "Associations entre catégorie d'IMC et maladies chroniques",
+      "description": "Taux observés selon les catégories d'IMC.",
+      "sql": "SELECT\n                _BMI5CAT AS code_imc,\n                BMI_CAT_LABEL AS categorie_imc,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pourcentage,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(CHD_MI_BIN AS DOUBLE)), 2) AS pct_cardiovasculaire,\n                ROUND(100.0 * AVG(CASE WHEN _RFHYPE6 = 2 THEN 1.0 WHEN _RFHYPE6 = 1 THEN 0.0 END), 2) AS pct_hypertension,\n                ROUND(AVG(CHRONIC_COUNT), 2) AS nb_maladies_moy\n            FROM brfss\n            WHERE _BMI5CAT IS NOT NULL\n            GROUP BY _BMI5CAT, BMI_CAT_LABEL\n            ORDER BY _BMI5CAT",
+      "rows": 4,
+      "csv_file": "eda_bmi_categories.csv"
+    },
+    {
+      "id": "eda_par_etat",
+      "title": "Répartition et prévalences déclarées par État / territoire",
+      "description": "Agrégation par code FIPS pour cartographie et comparaisons territoriales.",
+      "sql": "SELECT\n                _STATE AS code_fips,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(MULTI_MORBIDITY AS DOUBLE)), 2) AS pct_multimorbidite,\n                ROUND(100.0 * AVG(CASE WHEN _BMI5CAT = 4 THEN 1.0 WHEN _BMI5CAT BETWEEN 1 AND 3 THEN 0.0 END), 2) AS pct_obesite,\n                ROUND(100.0 * AVG(CASE WHEN _TOTINDA = 2 THEN 1.0 WHEN _TOTINDA = 1 THEN 0.0 END), 2) AS pct_sedentarite,\n                ROUND(AVG(BMI), 2) AS imc_moyen\n            FROM brfss\n            WHERE _STATE IS NOT NULL\n            GROUP BY _STATE\n            ORDER BY effectif DESC",
+      "rows": 7,
+      "csv_file": "eda_par_etat.csv"
+    },
+    {
+      "id": "eda_score_risque_mode_vie",
+      "title": "Score cumulé de facteurs de risque et multimorbidité",
+      "description": "Somme indicative des facteurs de risque comportementaux.",
+      "sql": "SELECT\n                LIFESTYLE_RISK_SCORE AS score_risque,\n                COUNT(*) AS effectif,\n                ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS pct_diabete,\n                ROUND(100.0 * AVG(CAST(ANY_CHRONIC AS DOUBLE)), 2) AS pct_au_moins_1_maladie,\n                ROUND(100.0 * AVG(CAST(MULTI_MORBIDITY AS DOUBLE)), 2) AS pct_multimorbidite,\n                ROUND(AVG(CHRONIC_COUNT), 2) AS nb_maladies_moy,\n                ROUND(AVG(PHYSHLTH), 2) AS jours_phys_moy\n            FROM brfss\n            GROUP BY LIFESTYLE_RISK_SCORE\n            ORDER BY LIFESTYLE_RISK_SCORE",
+      "rows": 6,
+      "csv_file": "eda_score_risque_mode_vie.csv"
+    }
+  ],
+  "numeric_columns_described": [
+    "BMI",
+    "PHYSHLTH",
+    "MENTHLTH",
+    "POORHLTH",
+    "DRINKS_PER_WEEK",
+    "CHRONIC_COUNT",
+    "LIFESTYLE_RISK_SCORE"
+  ],
+  "correlation_columns": [
+    "BMI",
+    "PHYSHLTH",
+    "MENTHLTH",
+    "POORHLTH",
+    "DRINKS_PER_WEEK",
+    "GENHLTH",
+    "_AGEG5YR",
+    "CHRONIC_COUNT",
+    "DIABETES_BIN",
+    "CHD_MI_BIN"
+  ],
+  "correlation_matrix": {
+    "BMI": {
+      "BMI": 1.0,
+      "PHYSHLTH": 0.071,
+      "MENTHLTH": 0.051,
+      "POORHLTH": 0.059,
+      "DRINKS_PER_WEEK": 0.034,
+      "GENHLTH": 0.135,
+      "_AGEG5YR": 0.063,
+      "CHRONIC_COUNT": 0.13,
+      "DIABETES_BIN": 0.108,
+      "CHD_MI_BIN": 0.037
+    },
+    "PHYSHLTH": {
+      "BMI": 0.071,
+      "PHYSHLTH": 1.0,
+      "MENTHLTH": 0.308,
+      "POORHLTH": 0.582,
+      "DRINKS_PER_WEEK": -0.03,
+      "GENHLTH": 0.463,
+      "_AGEG5YR": 0.089,
+      "CHRONIC_COUNT": 0.328,
+      "DIABETES_BIN": 0.126,
+      "CHD_MI_BIN": 0.143
+    },
+    "MENTHLTH": {
+      "BMI": 0.051,
+      "PHYSHLTH": 0.308,
+      "MENTHLTH": 1.0,
+      "POORHLTH": 0.476,
+      "DRINKS_PER_WEEK": 0.031,
+      "GENHLTH": 0.279,
+      "_AGEG5YR": -0.176,
+      "CHRONIC_COUNT": 0.181,
+      "DIABETES_BIN": 0.018,
+      "CHD_MI_BIN": 0.018
+    },
+    "POORHLTH": {
+      "BMI": 0.059,
+      "PHYSHLTH": 0.582,
+      "MENTHLTH": 0.476,
+      "POORHLTH": 1.0,
+      "DRINKS_PER_WEEK": -0.005,
+      "GENHLTH": 0.39,
+      "_AGEG5YR": 0.0,
+      "CHRONIC_COUNT": 0.285,
+      "DIABETES_BIN": 0.079,
+      "CHD_MI_BIN": 0.103
+    },
+    "DRINKS_PER_WEEK": {
+      "BMI": 0.034,
+      "PHYSHLTH": -0.03,
+      "MENTHLTH": 0.031,
+      "POORHLTH": -0.005,
+      "DRINKS_PER_WEEK": 1.0,
+      "GENHLTH": -0.037,
+      "_AGEG5YR": -0.014,
+      "CHRONIC_COUNT": -0.029,
+      "DIABETES_BIN": -0.066,
+      "CHD_MI_BIN": -0.011
+    },
+    "GENHLTH": {
+      "BMI": 0.135,
+      "PHYSHLTH": 0.463,
+      "MENTHLTH": 0.279,
+      "POORHLTH": 0.39,
+      "DRINKS_PER_WEEK": -0.037,
+      "GENHLTH": 1.0,
+      "_AGEG5YR": 0.124,
+      "CHRONIC_COUNT": 0.392,
+      "DIABETES_BIN": 0.249,
+      "CHD_MI_BIN": 0.201
+    },
+    "_AGEG5YR": {
+      "BMI": 0.063,
+      "PHYSHLTH": 0.089,
+      "MENTHLTH": -0.176,
+      "POORHLTH": 0.0,
+      "DRINKS_PER_WEEK": -0.014,
+      "GENHLTH": 0.124,
+      "_AGEG5YR": 1.0,
+      "CHRONIC_COUNT": 0.383,
+      "DIABETES_BIN": 0.216,
+      "CHD_MI_BIN": 0.214
+    },
+    "CHRONIC_COUNT": {
+      "BMI": 0.13,
+      "PHYSHLTH": 0.328,
+      "MENTHLTH": 0.181,
+      "POORHLTH": 0.285,
+      "DRINKS_PER_WEEK": -0.029,
+      "GENHLTH": 0.392,
+      "_AGEG5YR": 0.383,
+      "CHRONIC_COUNT": 1.0,
+      "DIABETES_BIN": 0.431,
+      "CHD_MI_BIN": 0.466
+    },
+    "DIABETES_BIN": {
+      "BMI": 0.108,
+      "PHYSHLTH": 0.126,
+      "MENTHLTH": 0.018,
+      "POORHLTH": 0.079,
+      "DRINKS_PER_WEEK": -0.066,
+      "GENHLTH": 0.249,
+      "_AGEG5YR": 0.216,
+      "CHRONIC_COUNT": 0.431,
+      "DIABETES_BIN": 1.0,
+      "CHD_MI_BIN": 0.162
+    },
+    "CHD_MI_BIN": {
+      "BMI": 0.037,
+      "PHYSHLTH": 0.143,
+      "MENTHLTH": 0.018,
+      "POORHLTH": 0.103,
+      "DRINKS_PER_WEEK": -0.011,
+      "GENHLTH": 0.201,
+      "_AGEG5YR": 0.214,
+      "CHRONIC_COUNT": 0.466,
+      "DIABETES_BIN": 0.162,
+      "CHD_MI_BIN": 1.0
+    }
+  },
+  "methodological_note": "Données d'enquête déclaratives CDC BRFSS 2023. Les résultats représentent des associations statistiques au sein de la population répondante et ne constituent ni des liens de causalité ni des diagnostics médicaux."
+}

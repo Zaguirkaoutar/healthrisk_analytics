@@ -7,3 +7,9 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# BRFSS raw dataset
+data/raw/LLCP2023.XPT
+
+# Spark temporary checksum files
+*.crc

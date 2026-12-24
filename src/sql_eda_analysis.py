@@ -1,18 +1,19 @@
+
 # -*- coding: utf-8 -*-
 """
 Étape 4 (Kawtar) : Analyses statistiques descriptives, requêtes Spark SQL
 et analyse exploratoire (EDA).
 
-Exporte toutes les tables agrégées en CSV sous reports/eda/ ainsi qu'un
-fichier de synthèse reports/sql_eda_summary.json contenant également le
-code SQL de chaque requête (pour le rapport et le tableau de bord Streamlit).
+Exporte les tables agrégées en CSV sous reports/eda/
+et un fichier reports/sql_eda_summary.json.
 
-Précaution : toutes les analyses décrivent des associations statistiques
+Précaution : les analyses décrivent des associations statistiques
 sur des données d'enquête déclaratives (aucune causalité ni diagnostic).
 """
 
 import json
 import time
+from decimal import Decimal
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -32,16 +33,36 @@ from src.cleaning_config import (
 from src.spark_session import get_spark_session
 
 
-def _save_query_result(df_res: DataFrame, name: str, output_dir: Path) -> pd.DataFrame:
-    """Convertit un résultat agrégé Spark (petite taille) en CSV UTF-8."""
+def _json_converter(obj):
+    """Convertit les types non sérialisables en JSON."""
+    if isinstance(obj, Decimal):
+        return float(obj)
+    if hasattr(obj, "item"):
+        return obj.item()
+    if isinstance(obj, Path):
+        return str(obj)
+    return str(obj)
+
+
+def _save_query_result(
+    df_res: DataFrame,
+    name: str,
+    output_dir: Path
+) -> pd.DataFrame:
+    """Convertit un résultat agrégé Spark en CSV UTF-8."""
     pdf = df_res.toPandas()
     csv_path = output_dir / f"{name}.csv"
     pdf.to_csv(csv_path, index=False, encoding="utf-8")
     return pdf
 
 
-def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA_DIR) -> dict:
-    """Enregistre la vue temporaire `brfss` et exécute les 12 requêtes Spark SQL."""
+def run_sql_eda_on_df(
+    df: DataFrame,
+    spark: SparkSession,
+    output_dir: Path = EDA_DIR
+) -> dict:
+    """Enregistre la vue temporaire brfss et exécute les requêtes SQL."""
+
     output_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
 
@@ -50,24 +71,37 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
 
     queries_catalog: List[dict] = []
 
-    def exec_sql(name: str, title: str, description: str, sql_query: str) -> Optional[pd.DataFrame]:
+    def exec_sql(
+        name: str,
+        title: str,
+        description: str,
+        sql_query: str
+    ) -> Optional[pd.DataFrame]:
+
         print(f"  - Requête SQL [{name}] : {title}")
+
         res_df = spark.sql(sql_query)
         pdf = _save_query_result(res_df, name, output_dir)
-        queries_catalog.append(
-            {
-                "id": name,
-                "title": title,
-                "description": description,
-                "sql": sql_query.strip(),
-                "rows": int(len(pdf)),
-                "csv_file": f"{name}.csv",
-            }
-        )
+
+        queries_catalog.append({
+            "id": name,
+            "title": title,
+            "description": description,
+            "sql": sql_query.strip(),
+            "rows": int(len(pdf)),
+            "csv_file": f"{name}.csv",
+        })
+
         return pdf
 
     # 1. KPI globaux
-    drinks_expr = "ROUND(AVG(DRINKS_PER_WEEK), 2)" if "DRINKS_PER_WEEK" in cols else "CAST(NULL AS DOUBLE)"
+
+    drinks_expr = (
+        "ROUND(AVG(DRINKS_PER_WEEK), 2)"
+        if "DRINKS_PER_WEEK" in cols
+        else "CAST(NULL AS DOUBLE)"
+    )
+
     kpi_sql = f"""
     SELECT
         COUNT(*) AS total_repondants,
@@ -84,20 +118,27 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
         ROUND(100.0 * AVG(CASE WHEN _SMOKER3 IN (1, 2) THEN 1.0 ELSE 0.0 END), 2) AS pct_fumeurs_actuels
     FROM brfss
     """
+
     kpi_pdf = exec_sql(
         "kpi_globaux",
         "Indicateurs clés globaux (KPI)",
         "Vue synthétique de l'échantillon BRFSS 2023 après nettoyage.",
         kpi_sql,
     )
-    kpis = kpi_pdf.iloc[0].to_dict() if kpi_pdf is not None and not kpi_pdf.empty else {}
+
+    kpis = (
+        kpi_pdf.iloc[0].to_dict()
+        if kpi_pdf is not None and not kpi_pdf.empty
+        else {}
+    )
 
     # 2. Distribution de la santé générale
+
     if "GENHLTH" in cols:
         exec_sql(
             "dist_genhlth",
             "Distribution de l'état de santé général déclaré",
-            "Répartition des répondants selon la perception de leur santé (1=Excellente à 5=Mauvaise).",
+            "Répartition des répondants selon la perception de leur santé.",
             """
             SELECT
                 GENHLTH AS code_sante,
@@ -113,39 +154,50 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 3. Prévalence de chaque maladie chronique
+    # 3. Prévalence des maladies chroniques
+
     chronic_union_parts = []
+
     if "DIABETES_BIN" in cols:
         chronic_union_parts.append(
-            "SELECT 'Diabète déclaré' AS maladie, 'DIABETE4' AS variable_cdc, "
+            "SELECT 'Diabète déclaré' AS maladie, "
+            "'DIABETE4' AS variable_cdc, "
             "SUM(CASE WHEN DIABETES_BIN = 1 THEN 1 ELSE 0 END) AS cas_oui, "
             "COUNT(DIABETES_BIN) AS reponses_valides, "
-            "ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) AS prevalence_pct FROM brfss"
+            "ROUND(100.0 * AVG(CAST(DIABETES_BIN AS DOUBLE)), 2) "
+            "AS prevalence_pct FROM brfss"
         )
+
     for col_name, fr_label in CHRONIC_BINARY_VARS.items():
         if col_name in cols:
             chronic_union_parts.append(
-                f"SELECT '{fr_label}' AS maladie, '{col_name}' AS variable_cdc, "
+                f"SELECT '{fr_label}' AS maladie, "
+                f"'{col_name}' AS variable_cdc, "
                 f"SUM(CASE WHEN {col_name} = 1 THEN 1 ELSE 0 END) AS cas_oui, "
-                f"SUM(CASE WHEN {col_name} IN (1, 2) THEN 1 ELSE 0 END) AS reponses_valides, "
+                f"SUM(CASE WHEN {col_name} IN (1, 2) THEN 1 ELSE 0 END) "
+                f"AS reponses_valides, "
                 f"ROUND(100.0 * SUM(CASE WHEN {col_name} = 1 THEN 1 ELSE 0 END) / "
-                f"NULLIF(SUM(CASE WHEN {col_name} IN (1, 2) THEN 1 ELSE 0 END), 0), 2) AS prevalence_pct "
-                f"FROM brfss"
+                f"NULLIF(SUM(CASE WHEN {col_name} IN (1, 2) THEN 1 ELSE 0 END), 0), 2) "
+                f"AS prevalence_pct FROM brfss"
             )
+
     if chronic_union_parts:
         exec_sql(
             "prevalence_maladies",
             "Prévalence des maladies chroniques déclarées",
-            "Comparaison des fréquences déclarées pour les principales maladies chroniques du codebook.",
-            "SELECT * FROM (\n" + "\nUNION ALL\n".join(chronic_union_parts) + "\n) ORDER BY prevalence_pct DESC",
+            "Comparaison des fréquences déclarées pour les principales maladies chroniques.",
+            "SELECT * FROM (\n"
+            + "\nUNION ALL\n".join(chronic_union_parts)
+            + "\n) ORDER BY prevalence_pct DESC",
         )
 
-    # 4. Par tranche d'âge
+    # 4. Indicateurs par tranche d'âge
+
     if "_AGEG5YR" in cols:
         exec_sql(
             "eda_par_age",
             "Indicateurs de santé par tranche d'âge",
-            "Évolution de la prévalence déclarée (diabète, cardiovasculaire, arthrite, dépression) selon l'âge.",
+            "Évolution des indicateurs de santé selon l'âge.",
             """
             SELECT
                 _AGEG5YR AS code_age,
@@ -164,12 +216,13 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 5. Par sexe
+    # 5. Indicateurs par sexe
+
     if "_SEX" in cols:
         exec_sql(
             "eda_par_sexe",
             "Comparaison démographique par sexe",
-            "Comparaison descriptive des principaux indicateurs de santé et habitudes de vie.",
+            "Comparaison descriptive des indicateurs de santé et habitudes de vie.",
             """
             SELECT
                 _SEX AS code_sexe,
@@ -190,12 +243,13 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 6. Par niveau d'éducation
+    # 6. Indicateurs par niveau d'éducation
+
     if "_EDUCAG" in cols:
         exec_sql(
             "eda_par_education",
             "Association niveau d'éducation et indicateurs de santé",
-            "Comparaison descriptive (sans lien causal) selon le diplôme déclaré.",
+            "Comparaison descriptive sans interprétation causale.",
             """
             SELECT
                 _EDUCAG AS code_education,
@@ -213,17 +267,19 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 7. Par tranche de revenu
+    # 7. Indicateurs par tranche de revenu
+
     if "_INCOMG1" in cols:
         medcost_expr = (
             "ROUND(100.0 * AVG(CASE WHEN MEDCOST1 = 1 THEN 1.0 WHEN MEDCOST1 = 2 THEN 0.0 END), 2)"
             if "MEDCOST1" in cols
             else "CAST(NULL AS DOUBLE)"
         )
+
         exec_sql(
             "eda_par_revenu",
             "Association tranche de revenu et indicateurs de santé",
-            "Répartition descriptive des indicateurs selon le revenu annuel du foyer.",
+            "Répartition descriptive selon le revenu annuel du foyer.",
             f"""
             SELECT
                 _INCOMG1 AS code_revenu,
@@ -241,12 +297,13 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 8. Mode de vie : tabagisme
+    # 8. Indicateurs par statut tabagique
+
     if "_SMOKER3" in cols:
         exec_sql(
             "eda_tabagisme",
             "Associations entre statut tabagique et maladies chroniques",
-            "Taux observés de BPCO, maladies cardiovasculaires, diabète et dépression selon le tabagisme.",
+            "Taux observés selon le statut tabagique.",
             """
             SELECT
                 _SMOKER3 AS code_tabac,
@@ -264,12 +321,13 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 9. Mode de vie : activité physique
+    # 9. Indicateurs par activité physique
+
     if "_TOTINDA" in cols:
         exec_sql(
             "eda_activite_physique",
             "Associations entre activité physique et indicateurs de santé",
-            "Comparaison des répondants actifs vs sédentaires durant les 30 derniers jours.",
+            "Comparaison descriptive des répondants actifs et sédentaires.",
             """
             SELECT
                 _TOTINDA AS code_activite,
@@ -288,12 +346,13 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 10. Mode de vie : alcool (binge drinking / alcool excessif) & hypertension/cholestérol
+    # 10. Binge drinking
+
     if "_RFBING6" in cols:
         exec_sql(
             "eda_alcool_binge",
             "Associations entre binge drinking et indicateurs déclarés",
-            "Comparaison descriptive selon la déclaration de binge drinking (_RFBING6).",
+            "Comparaison descriptive selon la déclaration de binge drinking.",
             """
             SELECT
                 _RFBING6 AS code_binge,
@@ -312,16 +371,19 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
+    # 11. Catégories d'IMC
+
     if "_BMI5CAT" in cols:
         hype_expr = (
             "ROUND(100.0 * AVG(CASE WHEN _RFHYPE6 = 2 THEN 1.0 WHEN _RFHYPE6 = 1 THEN 0.0 END), 2)"
             if "_RFHYPE6" in cols
             else "CAST(NULL AS DOUBLE)"
         )
+
         exec_sql(
             "eda_bmi_categories",
             "Associations entre catégorie d'IMC et maladies chroniques",
-            "Taux observés de diabète, hypertension et maladies cardiovasculaires selon l'IMC.",
+            "Taux observés selon les catégories d'IMC.",
             f"""
             SELECT
                 _BMI5CAT AS code_imc,
@@ -339,12 +401,13 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # 11. Analyse géographique par État
+    # 12. Analyse géographique par État
+
     if "_STATE" in cols:
         state_pdf = exec_sql(
             "eda_par_etat",
             "Répartition et prévalences déclarées par État / territoire",
-            "Agrégation par code FIPS (_STATE) pour cartographie et comparaisons territoriales.",
+            "Agrégation par code FIPS pour cartographie et comparaisons territoriales.",
             """
             SELECT
                 _STATE AS code_fips,
@@ -360,16 +423,24 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             ORDER BY effectif DESC
             """,
         )
-        if state_pdf is not None and not state_pdf.empty:
-            state_pdf["etat"] = state_pdf["code_fips"].map(lambda c: FIPS_STATE_NAMES.get(int(c), f"FIPS {int(c)}"))
-            state_pdf.to_csv(output_dir / "eda_par_etat.csv", index=False, encoding="utf-8")
 
-    # 12. Score de facteurs de risque comportementaux x nombre de maladies chroniques
+        if state_pdf is not None and not state_pdf.empty:
+            state_pdf["etat"] = state_pdf["code_fips"].map(
+                lambda c: FIPS_STATE_NAMES.get(int(c), f"FIPS {int(c)}")
+            )
+            state_pdf.to_csv(
+                output_dir / "eda_par_etat.csv",
+                index=False,
+                encoding="utf-8"
+            )
+
+    # 13. Score des facteurs de risque
+
     if "LIFESTYLE_RISK_SCORE" in cols:
         exec_sql(
             "eda_score_risque_mode_vie",
             "Score cumulé de facteurs de risque et multimorbidité",
-            "Somme indicative (0 à 5) : tabagisme actif, sédentarité, alcool excessif, obésité, hypertension.",
+            "Somme indicative des facteurs de risque comportementaux.",
             """
             SELECT
                 LIFESTYLE_RISK_SCORE AS score_risque,
@@ -385,60 +456,117 @@ def run_sql_eda_on_df(df: DataFrame, spark: SparkSession, output_dir: Path = EDA
             """,
         )
 
-    # Statistiques descriptives numériques complètes (summary + quantiles)
-    num_cols = [
-        c for c in ["BMI", "PHYSHLTH", "MENTHLTH", "POORHLTH", "DRINKS_PER_WEEK", "CHRONIC_COUNT", "LIFESTYLE_RISK_SCORE"]
-        if c in cols
-    ]
-    desc_pdf = None
-    if num_cols:
-        print("  - Calcul des statistiques descriptives (summary Spark)...")
-        desc_pdf = df.select(*num_cols).summary("count", "mean", "stddev", "min", "25%", "50%", "75%", "max").toPandas()
-        desc_pdf.to_csv(output_dir / "stats_descriptives.csv", index=False, encoding="utf-8")
+    # Statistiques descriptives
 
-    # Matrice de corrélation de Pearson sur les indicateurs numériques clés
-    corr_cols = [
-        c for c in ["BMI", "PHYSHLTH", "MENTHLTH", "POORHLTH", "DRINKS_PER_WEEK", "GENHLTH", "_AGEG5YR", "CHRONIC_COUNT", "DIABETES_BIN", "CHD_MI_BIN"]
+    num_cols = [
+        c for c in [
+            "BMI", "PHYSHLTH", "MENTHLTH", "POORHLTH",
+            "DRINKS_PER_WEEK", "CHRONIC_COUNT",
+            "LIFESTYLE_RISK_SCORE"
+        ]
         if c in cols
     ]
+
+    if num_cols:
+        print("  - Calcul des statistiques descriptives...")
+        desc_pdf = df.select(*num_cols).summary(
+            "count", "mean", "stddev", "min",
+            "25%", "50%", "75%", "max"
+        ).toPandas()
+
+        desc_pdf.to_csv(
+            output_dir / "stats_descriptives.csv",
+            index=False,
+            encoding="utf-8"
+        )
+
+    # Matrice de corrélation de Pearson
+
+    corr_cols = [
+        c for c in [
+            "BMI", "PHYSHLTH", "MENTHLTH", "POORHLTH",
+            "DRINKS_PER_WEEK", "GENHLTH", "_AGEG5YR",
+            "CHRONIC_COUNT", "DIABETES_BIN", "CHD_MI_BIN"
+        ]
+        if c in cols
+    ]
+
     corr_matrix: Dict[str, Dict[str, float]] = {}
+
     if len(corr_cols) >= 2:
-        print("  - Calcul de la matrice de corrélation de Pearson (Spark DataFrame stat.corr)...")
+        print("  - Calcul de la matrice de corrélation de Pearson...")
+
         for c1 in corr_cols:
             corr_matrix[c1] = {}
+
             for c2 in corr_cols:
                 if c1 == c2:
                     corr_matrix[c1][c2] = 1.0
+
                 elif c2 in corr_matrix and c1 in corr_matrix[c2]:
                     corr_matrix[c1][c2] = corr_matrix[c2][c1]
+
                 else:
                     val = df.stat.corr(c1, c2)
-                    corr_matrix[c1][c2] = round(float(val), 3) if val is not None and val == val else 0.0
-        corr_df = pd.DataFrame(corr_matrix)
-        corr_df.to_csv(output_dir / "correlation_matrix.csv", encoding="utf-8")
+                    corr_matrix[c1][c2] = (
+                        round(float(val), 3)
+                        if val is not None and val == val
+                        else 0.0
+                    )
 
-    # Distribution IMC échantillonnée pour histogramme interactif rapide (50 000 max)
+        corr_df = pd.DataFrame(corr_matrix)
+        corr_df.to_csv(
+            output_dir / "correlation_matrix.csv",
+            encoding="utf-8"
+        )
+
+    # Échantillon pour visualisation
+
     if "BMI" in cols and "SEX_LABEL" in cols:
-        sample_cols = [c for c in ["BMI", "SEX_LABEL", "AGE_GROUP_LABEL", "GENHLTH_LABEL", "BMI_CAT_LABEL", "DIABETES_LABEL", "CHRONIC_COUNT"] if c in cols]
+        sample_cols = [
+            c for c in [
+                "BMI", "SEX_LABEL", "AGE_GROUP_LABEL",
+                "GENHLTH_LABEL", "BMI_CAT_LABEL",
+                "DIABETES_LABEL", "CHRONIC_COUNT"
+            ]
+            if c in cols
+        ]
+
         total = df.count()
-        frac = min(1.0, 40_000 / max(total, 1))
-        sample_pdf = df.select(*sample_cols).sample(withReplacement=False, fraction=frac, seed=42).toPandas()
-        sample_pdf.to_csv(output_dir / "eda_sample_viz.csv", index=False, encoding="utf-8")
+        frac = min(1.0, 40000 / max(total, 1))
+
+        sample_pdf = (
+            df.select(*sample_cols)
+            .sample(withReplacement=False, fraction=frac, seed=42)
+            .toPandas()
+        )
+
+        sample_pdf.to_csv(
+            output_dir / "eda_sample_viz.csv",
+            index=False,
+            encoding="utf-8"
+        )
+
+    # Synthèse
 
     elapsed = round(time.perf_counter() - t0, 2)
+
     summary = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "duration_seconds": elapsed,
-        "kpis": {k: (float(v) if isinstance(v, (int, float)) else v) for k, v in kpis.items()},
+        "kpis": kpis,
         "queries_executed": queries_catalog,
         "numeric_columns_described": num_cols,
         "correlation_columns": corr_cols,
+        "correlation_matrix": corr_matrix,
         "methodological_note": (
-            "Données d'enquête déclaratives CDC BRFSS 2023. Les résultats représentent des "
-            "associations statistiques au sein de la population répondante et ne constituent "
+            "Données d'enquête déclaratives CDC BRFSS 2023. "
+            "Les résultats représentent des associations statistiques "
+            "au sein de la population répondante et ne constituent "
             "ni des liens de causalité ni des diagnostics médicaux."
         ),
     }
+
     return summary
 
 
@@ -448,29 +576,61 @@ def run_sql_eda_pipeline(
     spark: Optional[SparkSession] = None,
 ) -> dict:
     """Point d'entrée exécutable pour l'EDA Spark SQL."""
+
     ensure_directories()
+
     owns_spark = spark is None
-    spark = spark or get_spark_session(app_name="HealthRisk_SQL_EDA")
+    spark = spark or get_spark_session(
+        app_name="HealthRisk_SQL_EDA"
+    )
+
+    df = None
 
     try:
         if not input_path.exists():
             raise FileNotFoundError(
                 f"Parquet nettoyé introuvable : {input_path}\n"
-                f"Lancez d'abord : python -m src.clean_data"
+                "Lancez d'abord : python -m src.clean_data"
             )
-        print(f"[INFO] Lecture du Parquet nettoyé pour Spark SQL & EDA : {input_path}")
-        df = spark.read.parquet(str(input_path)).cache()
-        summary = run_sql_eda_on_df(df, spark, output_dir=output_dir)
-        df.unpersist()
 
-        SQL_SUMMARY_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
         print(
-            f"[OK] Analyses Spark SQL & EDA terminées en {summary['duration_seconds']:.2f} s\n"
-            f"     {len(summary['queries_executed'])} requêtes SQL exécutées et exportées dans : {output_dir}\n"
+            f"[INFO] Lecture du Parquet nettoyé pour Spark SQL & EDA : "
+            f"{input_path}"
+        )
+
+        df = spark.read.parquet(str(input_path)).cache()
+
+        summary = run_sql_eda_on_df(
+            df,
+            spark,
+            output_dir=output_dir
+        )
+
+        # CORRECTION : gestion des Decimal lors de la conversion JSON
+        SQL_SUMMARY_JSON.write_text(
+            json.dumps(
+                summary,
+                indent=2,
+                ensure_ascii=False,
+                default=_json_converter
+            ),
+            encoding="utf-8"
+        )
+
+        print(
+            f"[OK] Analyses Spark SQL & EDA terminées en "
+            f"{summary['duration_seconds']:.2f} s\n"
+            f"     {len(summary['queries_executed'])} requêtes SQL exécutées\n"
+            f"     CSV exportés dans : {output_dir}\n"
             f"     Synthèse : {SQL_SUMMARY_JSON}"
         )
+
         return summary
+
     finally:
+        if df is not None:
+            df.unpersist()
+
         if owns_spark:
             spark.stop()
 

@@ -1,0 +1,12 @@
+maladie,variable_cdc,cas_oui,reponses_valides,prevalence_pct
+Arthrite,HAVARTH4,8216,26282,31.26
+Trouble dépressif,ADDEPEV3,5539,26299,21.06
+Asthme,ASTHMA3,4079,26326,15.49
+Diabète déclaré,DIABETE4,3454,25616,13.48
+Autre cancer,CHCOCNC1,2908,26309,11.05
+Cancer de la peau,CHCSCNC1,2269,26289,8.63
+BPCO / Bronchite chronique,CHCCOPD3,1752,26326,6.66
+Infarctus du myocarde,CVDINFR4,1291,26301,4.91
+Maladie coronarienne / Angine,CVDCRHD4,1246,26233,4.75
+Maladie rénale,CHCKDNY2,1144,26335,4.34
+AVC,CVDSTRK3,1055,26347,4.0

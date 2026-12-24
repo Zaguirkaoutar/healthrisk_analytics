@@ -1,0 +1,2154 @@
+{
+  "generated_at_utc": "2026-12-24T14:41:02.542168+00:00",
+  "source": "C:\\Users\\kaoutar\\healthrisk_analytics\\data\\intermediate\\brfss2023_raw.parquet",
+  "dimensions": {
+    "rows": 433323,
+    "columns": 350,
+    "expected_rows_cdc": 433323,
+    "matches_expected_rows": true,
+    "meets_min_cols": true
+  },
+  "duplicate_seqno_count": 406879,
+  "selected_variables_found_count": 48,
+  "selected_variables_missing": [],
+  "variable_mapping": {
+    "_STATE": "_STATE",
+    "SEQNO": "SEQNO",
+    "IMONTH": "IMONTH",
+    "IDAY": "IDAY",
+    "IYEAR": "IYEAR",
+    "DISPCODE": "DISPCODE",
+    "_LLCPWT": "_LLCPWT",
+    "GENHLTH": "GENHLTH",
+    "PHYSHLTH": "PHYSHLTH",
+    "MENTHLTH": "MENTHLTH",
+    "POORHLTH": "POORHLTH",
+    "DIABETE4": "DIABETE4",
+    "CVDINFR4": "CVDINFR4",
+    "CVDCRHD4": "CVDCRHD4",
+    "CVDSTRK3": "CVDSTRK3",
+    "_MICHD": "_MICHD",
+    "ASTHMA3": "ASTHMA3",
+    "CHCSCNC1": "CHCSCNC1",
+    "CHCOCNC1": "CHCOCNC1",
+    "CHCCOPD3": "CHCCOPD3",
+    "HAVARTH4": "HAVARTH4",
+    "ADDEPEV3": "ADDEPEV3",
+    "CHCKDNY2": "CHCKDNY2",
+    "_RFHYPE6": "_RFHYPE6",
+    "_RFCHOL3": "_RFCHOL3",
+    "_SMOKER3": "_SMOKER3",
+    "SMOKE100": "SMOKE100",
+    "USENOW3": "USENOW3",
+    "EXERANY2": "EXERANY2",
+    "_TOTINDA": "_TOTINDA",
+    "ALCDAY4": "ALCDAY4",
+    "_DRNKWK2": "_DRNKWK2",
+    "_RFDRHV8": "_RFDRHV8",
+    "_RFBING6": "_RFBING6",
+    "_BMI5": "_BMI5",
+    "_BMI5CAT": "_BMI5CAT",
+    "WEIGHT2": "WEIGHT2",
+    "HEIGHT3": "HEIGHT3",
+    "_AGEG5YR": "_AGEG5YR",
+    "_SEX": "_SEX",
+    "_IMPRACE": "_IMPRACE",
+    "_EDUCAG": "_EDUCAG",
+    "_INCOMG1": "_INCOMG1",
+    "MARITAL": "MARITAL",
+    "PRIMINS1": "PRIMINS1",
+    "CHECKUP1": "CHECKUP1",
+    "MEDCOST1": "MEDCOST1",
+    "PERSDOC3": "PERSDOC3"
+  },
+  "null_summary_selected": [
+    {
+      "logical_name": "POORHLTH",
+      "actual_column": "POORHLTH",
+      "spark_type": "double",
+      "null_count": 181153,
+      "null_pct": 41.81
+    },
+    {
+      "logical_name": "_RFCHOL3",
+      "actual_column": "_RFCHOL3",
+      "spark_type": "double",
+      "null_count": 51811,
+      "null_pct": 11.96
+    },
+    {
+      "logical_name": "_BMI5",
+      "actual_column": "_BMI5",
+      "spark_type": "double",
+      "null_count": 40535,
+      "null_pct": 9.35
+    },
+    {
+      "logical_name": "_BMI5CAT",
+      "actual_column": "_BMI5CAT",
+      "spark_type": "double",
+      "null_count": 40535,
+      "null_pct": 9.35
+    },
+    {
+      "logical_name": "ALCDAY4",
+      "actual_column": "ALCDAY4",
+      "spark_type": "double",
+      "null_count": 25444,
+      "null_pct": 5.87
+    },
+    {
+      "logical_name": "USENOW3",
+      "actual_column": "USENOW3",
+      "spark_type": "double",
+      "null_count": 20437,
+      "null_pct": 4.72
+    },
+    {
+      "logical_name": "SMOKE100",
+      "actual_column": "SMOKE100",
+      "spark_type": "double",
+      "null_count": 19674,
+      "null_pct": 4.54
+    },
+    {
+      "logical_name": "HEIGHT3",
+      "actual_column": "HEIGHT3",
+      "spark_type": "double",
+      "null_count": 11649,
+      "null_pct": 2.69
+    },
+    {
+      "logical_name": "WEIGHT2",
+      "actual_column": "WEIGHT2",
+      "spark_type": "double",
+      "null_count": 10611,
+      "null_pct": 2.45
+    },
+    {
+      "logical_name": "_MICHD",
+      "actual_column": "_MICHD",
+      "spark_type": "double",
+      "null_count": 4585,
+      "null_pct": 1.06
+    },
+    {
+      "logical_name": "_STATE",
+      "actual_column": "_STATE",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "SEQNO",
+      "actual_column": "SEQNO",
+      "spark_type": "string",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "IMONTH",
+      "actual_column": "IMONTH",
+      "spark_type": "string",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "IDAY",
+      "actual_column": "IDAY",
+      "spark_type": "string",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "IYEAR",
+      "actual_column": "IYEAR",
+      "spark_type": "string",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "DISPCODE",
+      "actual_column": "DISPCODE",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_LLCPWT",
+      "actual_column": "_LLCPWT",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "GENHLTH",
+      "actual_column": "GENHLTH",
+      "spark_type": "double",
+      "null_count": 4,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "PHYSHLTH",
+      "actual_column": "PHYSHLTH",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "MENTHLTH",
+      "actual_column": "MENTHLTH",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "DIABETE4",
+      "actual_column": "DIABETE4",
+      "spark_type": "double",
+      "null_count": 5,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CVDINFR4",
+      "actual_column": "CVDINFR4",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CVDCRHD4",
+      "actual_column": "CVDCRHD4",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CVDSTRK3",
+      "actual_column": "CVDSTRK3",
+      "spark_type": "double",
+      "null_count": 4,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "ASTHMA3",
+      "actual_column": "ASTHMA3",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CHCSCNC1",
+      "actual_column": "CHCSCNC1",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CHCOCNC1",
+      "actual_column": "CHCOCNC1",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CHCCOPD3",
+      "actual_column": "CHCCOPD3",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "HAVARTH4",
+      "actual_column": "HAVARTH4",
+      "spark_type": "double",
+      "null_count": 4,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "ADDEPEV3",
+      "actual_column": "ADDEPEV3",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CHCKDNY2",
+      "actual_column": "CHCKDNY2",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_RFHYPE6",
+      "actual_column": "_RFHYPE6",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_SMOKER3",
+      "actual_column": "_SMOKER3",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "EXERANY2",
+      "actual_column": "EXERANY2",
+      "spark_type": "double",
+      "null_count": 2,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_TOTINDA",
+      "actual_column": "_TOTINDA",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_DRNKWK2",
+      "actual_column": "_DRNKWK2",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_RFDRHV8",
+      "actual_column": "_RFDRHV8",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_RFBING6",
+      "actual_column": "_RFBING6",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_AGEG5YR",
+      "actual_column": "_AGEG5YR",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_SEX",
+      "actual_column": "_SEX",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_IMPRACE",
+      "actual_column": "_IMPRACE",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_EDUCAG",
+      "actual_column": "_EDUCAG",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "_INCOMG1",
+      "actual_column": "_INCOMG1",
+      "spark_type": "double",
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "MARITAL",
+      "actual_column": "MARITAL",
+      "spark_type": "double",
+      "null_count": 7,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "PRIMINS1",
+      "actual_column": "PRIMINS1",
+      "spark_type": "double",
+      "null_count": 5,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "CHECKUP1",
+      "actual_column": "CHECKUP1",
+      "spark_type": "double",
+      "null_count": 2,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "MEDCOST1",
+      "actual_column": "MEDCOST1",
+      "spark_type": "double",
+      "null_count": 2,
+      "null_pct": 0.0
+    },
+    {
+      "logical_name": "PERSDOC3",
+      "actual_column": "PERSDOC3",
+      "spark_type": "double",
+      "null_count": 3,
+      "null_pct": 0.0
+    }
+  ],
+  "full_schema": [
+    {
+      "name": "_STATE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FMONTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "IDATE",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "IMONTH",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "IDAY",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "IYEAR",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "DISPCODE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SEQNO",
+      "type": "string",
+      "nullable": true
+    },
+    {
+      "name": "_PSU",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CTELENM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PVTRESD1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COLGHOUS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STATERE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CELPHON1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LADULT1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "NUMADULT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RESPSLC1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LANDSEX2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LNDSXBRT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SAFETIME",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CTELNUM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CELLFON5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CADULT1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CELLSEX2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CELSXBRT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PVTRESD3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CCLGHOUS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSTATE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LANDLINE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HHADULT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SEXVAR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "GENHLTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PHYSHLTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MENTHLTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "POORHLTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PRIMINS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PERSDOC3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MEDCOST1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHECKUP1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXERANY2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXRACT12",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXEROFT1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXERHMM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXRACT22",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXEROFT2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EXERHMM2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRENGTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "BPHIGH6",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "BPMEDS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHOLCHK3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "TOLDHI3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHOLMED3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CVDINFR4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CVDCRHD4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CVDSTRK3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ASTHMA3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ASTHNOW",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHCSCNC1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHCOCNC1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHCCOPD3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ADDEPEV3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHCKDNY2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HAVARTH4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIABETE4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIABAGE4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARITAL",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EDUCA",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RENTHOM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "NUMHHOL4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "NUMPHON4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CPDEMO1C",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "VETERAN3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EMPLOY1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHILDREN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "INCOME3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PREGNANT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "WEIGHT2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HEIGHT3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DEAF",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "BLIND",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DECIDE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIFFWALK",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIFFDRES",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIFFALON",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FALL12MN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FALLINJ5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SMOKE100",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SMOKDAY2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "USENOW3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ECIGNOW2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ALCDAY4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "AVEDRNK3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DRNK3GE5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MAXDRNKS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FLUSHOT7",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FLSHTMY3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PNEUVAC4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SHINGLE2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HIVTST7",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HIVTSTD3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SEATBELT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DRNKDRI2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COVIDPO1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COVIDSM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COVIDACT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PDIABTS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PREDIAB2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIABTYPE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "INSULIN1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CHKHEMO3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EYEEXAM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIABEYE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DIABEDU1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FEETSORE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ARTHEXER",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ARTHEDU",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LMTJOIN3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ARTHDIS2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "JOINPAI2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LCSFIRST",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LCSLAST",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LCSNUMCG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LCSCTSC1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LCSSCNCR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LCSCTWHN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HADMAM",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HOWLONG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CERVSCRN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRVCLCNC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRVCLPAP",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRVCLHPV",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HADHYST2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PSATEST1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PSATIME1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PCPSARS2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PSASUGS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PCSTALK2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HADSIGM4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COLNSIGM",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COLNTES1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SIGMTES1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LASTSIG4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COLNCNCR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "VIRCOLO1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "VCLNTES2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SMALSTOL",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STOLTEST",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STOOLDN2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "BLDSTFIT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDNATES1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CNCRDIFF",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CNCRAGE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CNCRTYP2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVTRT3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVDOC1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVSUM",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVRTRN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVINST",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVINSR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVDEIN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVCLIN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVPAIN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CSRVCTL2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "INDORTAN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "NUMBURN3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SUNPRTCT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "WKDAYOUT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "WKENDOUT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CIMEMLO1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CDWORRY",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CDDISCU1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CDHOUS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CDSOCIA1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CAREGIV1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVREL4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVLNG1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVHRS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVPRB3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVALZD",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVPER1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVHOU1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CRGVEXPT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LASTSMK2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STOPSMK2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MENTCIGS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MENTECIG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HEATTBCO",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FIREARM5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "GUNLOAD",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LOADULK2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HASYMP1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HASYMP2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HASYMP3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HASYMP4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HASYMP5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HASYMP6",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRSYMP1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRSYMP2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRSYMP3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRSYMP4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRSYMP5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRSYMP6",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FIRSTAID",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ASPIRIN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "BIRTHSEX",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SOMALE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SOFEMALE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "TRNSGNDR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARIJAN1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARJSMOK",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARJEAT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARJVAPE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARJDAB",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MARJOTHR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "USEMRJN4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEDEPRS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEDRINK",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEDRUGS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEPRISN",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEDIVRC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEPUNCH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEHURT1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACESWEAR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACETOUCH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACETTHEM",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEHVSEX",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEADSAF",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACEADNED",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "IMFVPLA4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HPVADVC4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HPVADSHT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "TETANUS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COVIDVA1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COVACGE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "COVIDNU2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "LSATISFY",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "EMTSUPRT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDLONELY",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDHEMPLY",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FOODSTMP",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDHFOOD1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDHBILLS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDHUTILS",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDHTRNSP",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "SDHSTRE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RRCLASS3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RRCOGNT2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RRTREAT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RRATWRK2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RRHCARE4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RRPHYSM2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RCSGEND1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RCSXBRTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "RCSRLTN2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CASTHDX2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CASTHNO2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "QSTVER",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "QSTLANG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_METSTAT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_URBSTAT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MSCODE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_STSTR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_STRWT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RAWRAKE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_WT2RAKE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_IMPRACE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CHISPNC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CRACE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "CAGEG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CLLCPWT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_DUALUSE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_DUALCOR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_LLCPWT2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_LLCPWT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFHLTH",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PHYS14D",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_MENT14D",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_HLTHPL1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_HCVU653",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_TOTINDA",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "METVL12_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "METVL22_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "MAXVO21_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "FC601_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACTIN13_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ACTIN23_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PADUR1_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PADUR2_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAFREQ1_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAFREQ2_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_MINAC12",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_MINAC22",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "STRFREQ_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAMISS3_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAMIN13_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAMIN23_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PA3MIN_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAVIG13_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PAVIG23_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "PA3VIGM_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PACAT3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PAINDX3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PA150R4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PA300R4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PA30023",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PASTRNG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PAREC3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PASTAE3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFHYPE6",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CHOLCH3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFCHOL3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_MICHD",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_LTASTH1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CASTHM1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_ASTHMS1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_DRDXAR2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_MRACE1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_HISPANC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RACE",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RACEG21",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RACEGR3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RACEPRV",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_SEX",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_AGEG5YR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_AGE65YR",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_AGE80",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_AGE_G",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HTIN4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "HTM4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "WTKG3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_BMI5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_BMI5CAT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFBMI5",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CHLDCNT",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_EDUCAG",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_INCOMG1",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_SMOKER3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFSMOK3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_CURECI2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DRNKANY6",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "DROCDY4_",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFBING6",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_DRNKWK2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFDRHV8",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_FLSHOT7",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_PNEUMO3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_AIDTST4",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFSEAT2",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_RFSEAT3",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "_DRNKDRV",
+      "type": "double",
+      "nullable": true
+    }
+  ]
+}
