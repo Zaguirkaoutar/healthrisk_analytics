@@ -1,0 +1,13 @@
+# HealthRisk Analytics — Dépendances (Partie Kawtar : Données & Traitement Big Data)
+# Python recommandé : 3.10 ou 3.11 (compatibilité optimale avec PySpark 3.5.x sur Windows)
+pyspark>=3.5.0,<4.0.0
+pyreadstat>=1.2.6
+pyarrow>=15.0.0
+pandas>=2.1.0
+numpy>=1.26.0
+requests>=2.31.0
+tqdm>=4.66.0
+streamlit>=1.35.0
+plotly>=5.22.0
+scipy>=1.11.0
+pytest>=8.0.0
