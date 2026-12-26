@@ -1,0 +1,18 @@
+vertex_id,code,label,node_type,prevalence_pct,count
+1,DIABETES_BIN,Diabète,maladie_chronique,20.97,629
+2,CVDINFR4,Infarctus du myocarde,maladie_chronique,6.73,202
+3,CVDCRHD4,Maladie coronarienne,maladie_chronique,8.67,260
+4,CVDSTRK3,AVC,maladie_chronique,4.1,123
+5,ASTHMA3,Asthme,maladie_chronique,12.5,375
+6,CHCSCNC1,Cancer de la peau,maladie_chronique,8.33,250
+7,CHCOCNC1,Autre cancer,maladie_chronique,6.47,194
+8,CHCCOPD3,BPCO / Bronchite chronique,maladie_chronique,5.87,176
+9,HAVARTH4,Arthrite,maladie_chronique,28.77,863
+10,ADDEPEV3,Trouble dépressif,maladie_chronique,18.7,561
+11,CHCKDNY2,Maladie rénale,maladie_chronique,5.07,152
+12,_RFHYPE6,Hypertension déclarée,facteur_risque,29.6,888
+13,_RFCHOL3,Cholestérol élevé déclaré,facteur_risque,30.83,925
+14,_TOTINDA,Sédentarité (aucun exercice 30j),facteur_risque,32.33,970
+15,_BMI5CAT,Obésité (IMC ≥ 30),facteur_risque,28.97,869
+16,_RFDRHV8,Alcool excessif,facteur_risque,2.6,78
+17,_RFBING6,Binge drinking,facteur_risque,14.37,431
