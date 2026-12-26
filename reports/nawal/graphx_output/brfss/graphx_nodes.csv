@@ -1,0 +1,18 @@
+vertex_id,code,label,node_type,prevalence_pct,count,degree,weighted_degree,connected_component,community,pagerank,triangles
+2,CVDINFR4,"Infarctus du myocarde",maladie_chronique,4,88,1291,14,38,1155,1,8,0,4169,85
+3,CVDCRHD4,"Maladie coronarienne",maladie_chronique,4,71,1246,14,37,8833,1,8,0,4442,85
+4,CVDSTRK3,"AVC",maladie_chronique,3,99,1055,14,32,2725,1,8,0,4756,85
+11,CHCKDNY2,"Maladie rénale",maladie_chronique,4,33,1144,14,30,3861,1,8,0,9886,85
+8,CHCCOPD3,"BPCO / Bronchite chronique",maladie_chronique,6,63,1752,15,30,2206,1,8,0,7110,88
+1,DIABETES_BIN,"Diabète",maladie_chronique,13,06,3454,14,25,5778,1,8,0,3931,85
+12,_RFHYPE6,"Hypertension déclarée",facteur_risque,39,20,10367,15,22,5451,1,8,1,1986,88
+9,HAVARTH4,"Arthrite",maladie_chronique,31,07,8216,14,22,4676,1,8,0,7865,85
+7,CHCOCNC1,"Autre cancer",maladie_chronique,11,00,2908,12,21,9130,1,8,0,6228,64
+13,_RFCHOL3,"Cholestérol élevé déclaré",facteur_risque,36,34,9609,14,20,4054,1,8,1,4529,85
+6,CHCSCNC1,"Cancer de la peau",maladie_chronique,8,58,2269,11,19,7376,1,8,0,5123,47
+14,_TOTINDA,"Sédentarité (aucun exercice 30j)",facteur_risque,21,11,5583,13,18,7624,1,8,2,0082,76
+10,ADDEPEV3,"Trouble dépressif",maladie_chronique,20,95,5539,14,18,4858,1,8,0,7474,69
+5,ASTHMA3,"Asthme",maladie_chronique,15,43,4079,13,17,4436,1,8,0,5123,76
+15,_BMI5CAT,"Obésité (IMC ≥ 30)",facteur_risque,30,19,7983,12,15,2072,1,8,3,6254,66
+16,_RFDRHV8,"Alcool excessif",facteur_risque,5,96,1577,5,10,1342,1,8,0,8759,6
+17,_RFBING6,"Binge drinking",facteur_risque,12,75,3371,2,6,8291,1,8,1,2283,1
