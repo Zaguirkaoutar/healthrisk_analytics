@@ -1,0 +1,18 @@
+vertex_id,code,label,node_type,prevalence_pct,count,degree,weighted_degree,connected_component,community,pagerank,triangles
+1,DIABETES_BIN,"Diabète",maladie_chronique,20.97,629,13,26.1184,1,8,0.4033,71
+3,CVDCRHD4,"Maladie coronarienne",maladie_chronique,8.67,260,13,25.6632,1,8,0.4629,71
+2,CVDINFR4,"Infarctus du myocarde",maladie_chronique,6.73,202,12,24.8749,1,8,0.4297,62
+4,CVDSTRK3,"AVC",maladie_chronique,4.10,123,12,23.2705,1,8,0.4985,52
+12,_RFHYPE6,"Hypertension déclarée",facteur_risque,29.60,888,13,22.9710,1,8,1.1694,71
+15,_BMI5CAT,"Obésité (IMC ≥ 30)",facteur_risque,28.97,869,14,22.3562,1,8,4.2633,77
+11,CHCKDNY2,"Maladie rénale",maladie_chronique,5.07,152,12,21.7619,1,8,1.0124,58
+6,CHCSCNC1,"Cancer de la peau",maladie_chronique,8.33,250,14,21.3165,1,8,0.5999,77
+9,HAVARTH4,"Arthrite",maladie_chronique,28.77,863,13,19.4466,1,8,0.8157,71
+13,_RFCHOL3,"Cholestérol élevé déclaré",facteur_risque,30.83,925,12,18.4678,1,8,1.4459,62
+7,CHCOCNC1,"Autre cancer",maladie_chronique,6.47,194,11,18.1749,1,8,0.6020,48
+14,_TOTINDA,"Sédentarité (aucun exercice 30j)",facteur_risque,32.33,970,14,18.1632,1,8,2.3054,77
+8,CHCCOPD3,"BPCO / Bronchite chronique",maladie_chronique,5.87,176,12,16.5570,1,8,0.6093,58
+5,ASTHMA3,"Asthme",maladie_chronique,12.50,375,11,13.0009,1,8,0.5124,48
+10,ADDEPEV3,"Trouble dépressif",maladie_chronique,18.70,561,7,8.1414,1,8,0.6734,18
+17,_RFBING6,"Binge drinking",facteur_risque,14.37,431,2,7.7680,1,17,0.7932,0
+16,_RFDRHV8,"Alcool excessif",facteur_risque,2.60,78,1,6.6928,1,8,0.4033,0

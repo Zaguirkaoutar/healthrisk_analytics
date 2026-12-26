@@ -372,9 +372,9 @@ def _ensure_compatible_runtime_env() -> None:
 
 def get_nawal_spark_session(
     app_name: str = "HealthRiskAnalytics_Nawal",
-    master: str = "local[*]",
-    driver_memory: str = "4g",
-    shuffle_partitions: str = "4",
+    master: str = "local[2]",
+    driver_memory: str = "2g",
+    shuffle_partitions: str = "8",
 ):
     """
     Crée ou récupère une SparkSession locale stable sous Windows 11.

@@ -22,6 +22,8 @@ def spark():
         SparkSession.builder
         .appName("HealthRisk_UnitTests")
         .master("local[2]")
+        .config("spark.driver.host", "127.0.0.1")
+        .config("spark.driver.bindAddress", "127.0.0.1")
         .config("spark.sql.shuffle.partitions", "2")
         .config("spark.ui.enabled", "false")
         .getOrCreate()
@@ -39,7 +41,9 @@ def test_cleaning_rules_and_derived_columns(spark):
         (1, 6, 2, 88, 77, 99, 1, 2, 2, 2, 2, 2, 1, 2, 4, 1, 0, 1, 1, 2650, 3, 7, 1, 4, 5, 2, 1),
         (2, 48, 4, 10, 5, 35, 3, 1, 2, 1, 1, 1, 1, 1, 1, 2, 99900, 2, 2, 3200, 4, 10, 2, 2, 2, 1, 2),
         (3, 6, 9, 0, 88, 88, 2, 2, 2, 2, 2, 2, 2, 2, 9, 2, 350, 1, 1, 9500, 4, 14, 2, 3, 9, 2, 9),
-        # Doublon exact sur SEQNO = 1
+        # Même SEQNO=1 mais dans un AUTRE État (_STATE=48) -> DOIT être conservé !
+        (1, 48, 3, 2, 0, 0, 3, 2, 2, 2, 2, 2, 2, 2, 4, 1, 100, 1, 1, 2500, 3, 6, 2, 4, 5, 2, 1),
+        # Doublon exact sur (_STATE=6, SEQNO=1) -> DOIT être supprimé
         (1, 6, 2, 88, 77, 99, 1, 2, 2, 2, 2, 2, 1, 2, 4, 1, 0, 1, 1, 2650, 3, 7, 1, 4, 5, 2, 1),
     ]
     cols = [
@@ -51,39 +55,43 @@ def test_cleaning_rules_and_derived_columns(spark):
     raw_df = spark.createDataFrame(rows, schema=cols)
     clean_df, audit = clean_brfss_dataframe(raw_df)
 
-    # Doublon supprimé : 4 -> 3 lignes
-    assert audit["rows_before"] == 4
-    assert audit["rows_after"] == 3
+    # Doublon exact (_STATE=6, SEQNO=1) supprimé : 5 -> 4 lignes (SEQNO=1/_STATE=48 conservé)
+    assert audit["rows_before"] == 5
+    assert audit["rows_after"] == 4
     assert audit["duplicates_removed"] == 1
 
-    data = {r["SEQNO"]: r.asDict() for r in clean_df.collect()}
+    data = {(r["_STATE"], r["SEQNO"]): r.asDict() for r in clean_df.collect()}
+
+    # Vérifie que SEQNO=1 existe bien pour les deux États (6 et 48)
+    assert (6, 1) in data
+    assert (48, 1) in data
 
     # Vérifie recodage 88 -> 0, 77/99 -> NULL, BMI/100, DIABETES_BIN
-    assert data[1]["PHYSHLTH"] == 0
-    assert data[1]["MENTHLTH"] is None
-    assert data[1]["POORHLTH"] is None
-    assert data[1]["BMI"] == 26.5
-    assert data[1]["DIABETES_BIN"] == 1
-    assert data[1]["CHRONIC_COUNT"] == 2  # diabète + arthrite
-    assert data[1]["MULTI_MORBIDITY"] == 1
+    assert data[(6, 1)]["PHYSHLTH"] == 0
+    assert data[(6, 1)]["MENTHLTH"] is None
+    assert data[(6, 1)]["POORHLTH"] is None
+    assert data[(6, 1)]["BMI"] == 26.5
+    assert data[(6, 1)]["DIABETES_BIN"] == 1
+    assert data[(6, 1)]["CHRONIC_COUNT"] == 2  # diabète + arthrite
+    assert data[(6, 1)]["MULTI_MORBIDITY"] == 1
 
     # Vérifie valeurs incohérentes / codes spéciaux : POORHLTH=35 -> NULL, _DRNKWK2=99900 -> NULL
-    assert data[2]["POORHLTH"] is None
-    assert data[2]["_DRNKWK2"] is None
-    assert data[2]["DRINKS_PER_WEEK"] is None
-    assert data[2]["DIABETES_BIN"] == 0
-    assert data[2]["CHD_MI_BIN"] == 1
+    assert data[(48, 2)]["POORHLTH"] is None
+    assert data[(48, 2)]["_DRNKWK2"] is None
+    assert data[(48, 2)]["DRINKS_PER_WEEK"] is None
+    assert data[(48, 2)]["DIABETES_BIN"] == 0
+    assert data[(48, 2)]["CHD_MI_BIN"] == 1
 
     # Vérifie conversion _DRNKWK2 -> DRINKS_PER_WEEK (350 / 100 = 3.5)
-    assert data[3]["DRINKS_PER_WEEK"] == 3.5
+    assert data[(6, 3)]["DRINKS_PER_WEEK"] == 3.5
 
     # Vérifie codes spéciaux : GENHLTH=9, _SMOKER3=9, _AGEG5YR=14, _INCOMG1=9, BMI=95 -> NULL
-    assert data[3]["GENHLTH"] is None
-    assert data[3]["_SMOKER3"] is None
-    assert data[3]["_AGEG5YR"] is None
-    assert data[3]["_INCOMG1"] is None
-    assert data[3]["BMI"] is None
-    assert data[3]["DIABETES_BIN"] is None  # grossesse seule exclue de la cible binaire
+    assert data[(6, 3)]["GENHLTH"] is None
+    assert data[(6, 3)]["_SMOKER3"] is None
+    assert data[(6, 3)]["_AGEG5YR"] is None
+    assert data[(6, 3)]["_INCOMG1"] is None
+    assert data[(6, 3)]["BMI"] is None
+    assert data[(6, 3)]["DIABETES_BIN"] is None  # grossesse seule exclue de la cible binaire
 
 
 def test_rdd_and_sql_pipelines(spark, tmp_path):

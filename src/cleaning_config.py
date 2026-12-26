@@ -321,8 +321,8 @@ FIPS_STATE_NAMES = {
 # Paramètres Spark locaux
 # ---------------------------------------------------------------------------
 SPARK_APP_NAME = "HealthRiskAnalytics_Kawtar"
-SPARK_MASTER = "local[*]"
-SPARK_DRIVER_MEMORY = "4g"
+SPARK_MASTER = "local[2]"
+SPARK_DRIVER_MEMORY = "2g"
 SPARK_SHUFFLE_PARTITIONS = "8"
 
 def ensure_directories() -> None:

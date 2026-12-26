@@ -1,106 +1,103 @@
 src_id,dst_id,src_label,dst_label,weight,cooccurrence_count,lift,jaccard
-2,3,"Infarctus du myocarde","Maladie coronarienne",9,1402,556,9,1402,0,2807
-16,17,"Alcool excessif","Binge drinking",5,6111,1128,5,6111,0,2953
-2,4,"Infarctus du myocarde","AVC",5,5140,284,5,5140,0,1377
-3,4,"Maladie coronarienne","AVC",4,4056,219,4,4056,0,1052
-6,7,"Cancer de la peau","Autre cancer",3,6831,919,3,6831,0,2158
-3,11,"Maladie coronarienne","Maladie rénale",3,6547,197,3,6547,0,0898
-2,11,"Infarctus du myocarde","Maladie rénale",3,2408,181,3,2408,0,0803
-2,8,"Infarctus du myocarde","BPCO / Bronchite chronique",3,1567,270,3,1567,0,0974
-3,8,"Maladie coronarienne","BPCO / Bronchite chronique",3,1253,258,3,1253,0,0942
-4,8,"AVC","BPCO / Bronchite chronique",2,9043,203,2,9043,0,0780
-1,11,"Diabète","Maladie rénale",2,8710,429,2,8710,0,1029
-4,11,"AVC","Maladie rénale",2,8045,128,2,8045,0,0618
-1,2,"Diabète","Infarctus du myocarde",2,6034,439,2,6034,0,1020
-5,8,"Asthme","BPCO / Bronchite chronique",2,5421,687,2,5421,0,1336
-1,3,"Diabète","Maladie coronarienne",2,5192,410,2,5192,0,0956
-1,4,"Diabète","AVC",2,3440,323,2,3440,0,0772
-8,11,"BPCO / Bronchite chronique","Maladie rénale",2,2429,170,2,2429,0,0624
-7,11,"Autre cancer","Maladie rénale",2,2018,277,2,2018,0,0734
-6,11,"Cancer de la peau","Maladie rénale",2,1903,215,2,1903,0,0672
-3,6,"Maladie coronarienne","Cancer de la peau",2,1794,233,2,1794,0,0710
-3,7,"Maladie coronarienne","Autre cancer",2,1019,288,2,1019,0,0745
-2,7,"Infarctus du myocarde","Autre cancer",2,0145,286,2,0145,0,0731
-3,12,"Maladie coronarienne","Hypertension déclarée",1,9592,957,1,9592,0,0898
-8,9,"BPCO / Bronchite chronique","Arthrite",1,9583,1066,1,9583,0,1197
-9,11,"Arthrite","Maladie rénale",1,9188,682,1,9188,0,0786
-3,9,"Maladie coronarienne","Arthrite",1,8857,730,1,8857,0,0836
-3,13,"Maladie coronarienne","Cholestérol élevé déclaré",1,8752,849,1,8752,0,0848
-2,12,"Infarctus du myocarde","Hypertension déclarée",1,8652,944,1,8652,0,0881
-11,12,"Maladie rénale","Hypertension déclarée",1,8618,835,1,8618,0,0782
-7,8,"Autre cancer","BPCO / Bronchite chronique",1,8530,357,1,8530,0,0830
-4,9,"AVC","Arthrite",1,8518,607,1,8518,0,0701
-4,12,"AVC","Hypertension déclarée",1,8472,764,1,8472,0,0717
-1,8,"Diabète","BPCO / Bronchite chronique",1,8441,422,1,8441,0,0882
-8,10,"BPCO / Bronchite chronique","Trouble dépressif",1,8339,673,1,8339,0,1017
-1,12,"Diabète","Hypertension déclarée",1,8330,2482,1,8330,0,2189
-2,9,"Infarctus du myocarde","Arthrite",1,8175,729,1,8175,0,0830
-4,7,"AVC","Autre cancer",1,8101,210,1,8101,0,0560
-8,14,"BPCO / Bronchite chronique","Sédentarité (aucun exercice 30j)",1,8005,666,1,8005,0,0999
-4,14,"AVC","Sédentarité (aucun exercice 30j)",1,7913,399,1,7913,0,0640
-1,13,"Diabète","Cholestérol élevé déclaré",1,7377,2181,1,7377,0,2004
-11,14,"Maladie rénale","Sédentarité (aucun exercice 30j)",1,7307,418,1,7307,0,0663
-2,13,"Infarctus du myocarde","Cholestérol élevé déclaré",1,7139,804,1,7139,0,0796
-6,8,"Cancer de la peau","BPCO / Bronchite chronique",1,6963,255,1,6963,0,0677
-5,10,"Asthme","Trouble dépressif",1,6959,1449,1,6959,0,1774
-6,9,"Cancer de la peau","Arthrite",1,6809,1185,1,6809,0,1274
-2,14,"Infarctus du myocarde","Sédentarité (aucun exercice 30j)",1,6767,457,1,6767,0,0712
-2,6,"Infarctus du myocarde","Cancer de la peau",1,6701,185,1,6701,0,0548
-7,9,"Autre cancer","Arthrite",1,6525,1493,1,6525,0,1550
-1,14,"Diabète","Sédentarité (aucun exercice 30j)",1,6442,1199,1,6442,0,1530
-11,13,"Maladie rénale","Cholestérol élevé déclaré",1,6334,679,1,6334,0,0674
-1,9,"Diabète","Arthrite",1,6326,1752,1,6326,0,1766
-1,15,"Diabète","Obésité (IMC ≥ 30)",1,5872,1655,1,5872,0,1692
-4,13,"AVC","Cholestérol élevé déclaré",1,5808,606,1,5808,0,0603
-3,14,"Maladie coronarienne","Sédentarité (aucun exercice 30j)",1,5320,403,1,5320,0,0627
-8,12,"BPCO / Bronchite chronique","Hypertension déclarée",1,5273,1049,1,5273,0,0948
-6,13,"Cancer de la peau","Cholestérol élevé déclaré",1,5064,1242,1,5064,0,1168
-12,13,"Hypertension déclarée","Cholestérol élevé déclaré",1,4988,5646,1,4988,0,3940
-8,13,"BPCO / Bronchite chronique","Cholestérol élevé déclaré",1,4938,951,1,4938,0,0914
-4,6,"AVC","Cancer de la peau",1,4692,133,1,4692,0,0417
-6,12,"Cancer de la peau","Hypertension déclarée",1,4525,1292,1,4525,0,1139
-9,12,"Arthrite","Hypertension déclarée",1,4514,4675,1,4514,0,3361
-7,13,"Autre cancer","Cholestérol élevé déclaré",1,4394,1521,1,4394,0,1383
-7,12,"Autre cancer","Hypertension déclarée",1,4324,1633,1,4324,0,1403
-1,7,"Diabète","Autre cancer",1,4243,541,1,4243,0,0929
-9,13,"Arthrite","Cholestérol élevé déclaré",1,4232,4249,1,4232,0,3130
-10,11,"Trouble dépressif","Maladie rénale",1,4189,340,1,4189,0,0536
-4,10,"AVC","Trouble dépressif",1,4164,313,1,4164,0,0498
-5,11,"Asthme","Maladie rénale",1,3714,242,1,3714,0,0486
-9,10,"Arthrite","Trouble dépressif",1,3382,2303,1,3382,0,2011
-9,14,"Arthrite","Sédentarité (aucun exercice 30j)",1,3231,2295,1,3231,0,1995
-12,15,"Hypertension déclarée","Obésité (IMC ≥ 30)",1,3209,4134,1,3209,0,2908
-4,5,"AVC","Asthme",1,3150,214,1,3150,0,0435
-10,16,"Trouble dépressif","Alcool excessif",1,3108,433,1,3108,0,0648
-5,9,"Asthme","Arthrite",1,3059,1655,1,3059,0,1555
-14,15,"Sédentarité (aucun exercice 30j)","Obésité (IMC ≥ 30)",1,3012,2193,1,3012,0,1928
-12,14,"Hypertension déclarée","Sédentarité (aucun exercice 30j)",1,2884,2820,1,2884,0,2148
-2,15,"Infarctus du myocarde","Obésité (IMC ≥ 30)",1,2727,496,1,2727,0,0565
-10,15,"Trouble dépressif","Obésité (IMC ≥ 30)",1,2541,2097,1,2541,0,1835
-10,14,"Trouble dépressif","Sédentarité (aucun exercice 30j)",1,2519,1464,1,2519,0,1516
-11,15,"Maladie rénale","Obésité (IMC ≥ 30)",1,2451,430,1,2451,0,0494
-2,5,"Infarctus du myocarde","Asthme",1,2353,246,1,2353,0,0480
-5,15,"Asthme","Obésité (IMC ≥ 30)",1,2311,1516,1,2311,0,1438
-9,15,"Arthrite","Obésité (IMC ≥ 30)",1,2277,3045,1,2277,0,2315
-4,15,"AVC","Obésité (IMC ≥ 30)",1,2183,388,1,2183,0,0449
-10,17,"Trouble dépressif","Binge drinking",1,2180,860,1,2180,0,1068
-1,5,"Diabète","Asthme",1,2069,643,1,2069,0,0933
-1,10,"Diabète","Trouble dépressif",1,1998,868,1,1998,0,1068
-2,10,"Infarctus du myocarde","Trouble dépressif",1,1945,323,1,1945,0,0496
-3,15,"Maladie coronarienne","Obésité (IMC ≥ 30)",1,1910,448,1,1910,0,0510
-8,15,"BPCO / Bronchite chronique","Obésité (IMC ≥ 30)",1,1893,629,1,1893,0,0691
-7,14,"Autre cancer","Sédentarité (aucun exercice 30j)",1,1809,725,1,1809,0,0934
-3,5,"Maladie coronarienne","Asthme",1,1759,226,1,1759,0,0443
-13,15,"Cholestérol élevé déclaré","Obésité (IMC ≥ 30)",1,1686,3390,1,1686,0,2387
-10,13,"Trouble dépressif","Cholestérol élevé déclaré",1,1507,2316,1,1507,0,1805
-3,10,"Maladie coronarienne","Trouble dépressif",1,1380,297,1,1380,0,0458
-1,6,"Diabète","Cancer de la peau",1,1304,335,1,1304,0,0622
-13,14,"Cholestérol élevé déclaré","Sédentarité (aucun exercice 30j)",1,1209,2274,1,1209,0,1760
-5,14,"Asthme","Sédentarité (aucun exercice 30j)",1,1206,965,1,1206,0,1110
-5,7,"Asthme","Autre cancer",1,1191,502,1,1191,0,0774
-12,16,"Hypertension déclarée","Alcool excessif",1,0805,668,1,0805,0,0592
-6,16,"Cancer de la peau","Alcool excessif",1,0790,146,1,0790,0,0395
-10,12,"Trouble dépressif","Hypertension déclarée",1,0647,2312,1,0647,0,1701
-5,13,"Asthme","Cholestérol élevé déclaré",1,0626,1575,1,0626,0,1300
-5,12,"Asthme","Hypertension déclarée",1,0618,1698,1,0618,0,1332
-8,16,"BPCO / Bronchite chronique","Alcool excessif",1,0528,110,1,0528,0,0342
+2,3,"Infarctus du myocarde","Maladie coronarienne",8.3463,10594,8.3463,0.2918
+16,17,"Alcool excessif","Binge drinking",5.8896,17110,5.8896,0.2867
+2,4,"Infarctus du myocarde","AVC",4.6713,4639,4.6713,0.1248
+3,4,"Maladie coronarienne","AVC",3.8260,3800,3.8260,0.1000
+3,11,"Maladie coronarienne","Maladie rénale",3.7589,4182,3.7589,0.1050
+6,7,"Cancer de la peau","Autre cancer",3.2692,13947,3.2692,0.1906
+2,11,"Infarctus du myocarde","Maladie rénale",3.1877,3546,3.1877,0.0876
+3,8,"Maladie coronarienne","BPCO / Bronchite chronique",3.1160,5582,3.1160,0.1095
+4,11,"AVC","Maladie rénale",3.0605,2664,3.0605,0.0735
+2,8,"Infarctus du myocarde","BPCO / Bronchite chronique",2.9539,5291,2.9539,0.1032
+1,11,"Diabète","Maladie rénale",2.9044,8237,2.9044,0.1142
+4,8,"AVC","BPCO / Bronchite chronique",2.7298,3826,2.7298,0.0803
+5,8,"Asthme","BPCO / Bronchite chronique",2.6437,12997,2.6437,0.1539
+8,11,"BPCO / Bronchite chronique","Maladie rénale",2.5255,3965,2.5255,0.0798
+1,2,"Diabète","Infarctus du myocarde",2.5084,8116,2.5084,0.1080
+1,3,"Diabète","Maladie coronarienne",2.4914,8062,2.4914,0.1072
+1,4,"Diabète","AVC",2.2854,5786,2.2854,0.0800
+7,11,"Autre cancer","Maladie rénale",2.1575,5174,2.1575,0.0785
+3,6,"Maladie coronarienne","Cancer de la peau",2.0523,4062,2.0523,0.0726
+3,7,"Maladie coronarienne","Autre cancer",1.9760,5407,1.9760,0.0788
+8,9,"BPCO / Bronchite chronique","Arthrite",1.8857,20562,1.8857,0.1324
+6,11,"Cancer de la peau","Maladie rénale",1.8777,3257,1.8777,0.0605
+9,11,"Arthrite","Maladie rénale",1.8761,12705,1.8761,0.0844
+3,12,"Maladie coronarienne","Hypertension déclarée",1.8742,17876,1.8742,0.0983
+3,9,"Maladie coronarienne","Arthrite",1.8511,14304,1.8511,0.0942
+1,8,"Diabète","BPCO / Bronchite chronique",1.8428,8415,1.8428,0.0996
+11,12,"Maladie rénale","Hypertension déclarée",1.8425,15402,1.8425,0.0849
+7,8,"Autre cancer","BPCO / Bronchite chronique",1.8320,7074,1.8320,0.0924
+3,13,"Maladie coronarienne","Cholestérol élevé déclaré",1.8285,15727,1.8285,0.0944
+8,10,"BPCO / Bronchite chronique","Trouble dépressif",1.8269,12300,1.8269,0.1129
+2,7,"Infarctus du myocarde","Autre cancer",1.8242,4991,1.8242,0.0723
+8,14,"BPCO / Bronchite chronique","Sédentarité (aucun exercice 30j)",1.8191,14845,1.8191,0.1187
+1,12,"Diabète","Hypertension déclarée",1.8009,43787,1.8009,0.2278
+2,12,"Infarctus du myocarde","Hypertension déclarée",1.7950,17119,1.7950,0.0938
+4,7,"AVC","Autre cancer",1.7862,3824,1.7862,0.0588
+4,12,"AVC","Hypertension déclarée",1.7629,13156,1.7629,0.0725
+4,9,"AVC","Arthrite",1.7252,10430,1.7252,0.0692
+2,9,"Infarctus du myocarde","Arthrite",1.7224,13308,1.7224,0.0870
+2,6,"Infarctus du myocarde","Cancer de la peau",1.7075,3379,1.7075,0.0597
+5,10,"Asthme","Trouble dépressif",1.7066,22346,1.7066,0.1717
+4,14,"AVC","Sédentarité (aucun exercice 30j)",1.6934,7662,1.6934,0.0652
+2,13,"Infarctus du myocarde","Cholestérol élevé déclaré",1.6883,14519,1.6883,0.0865
+11,14,"Maladie rénale","Sédentarité (aucun exercice 30j)",1.6866,8548,1.6866,0.0719
+1,13,"Diabète","Cholestérol élevé déclaré",1.6596,36386,1.6596,0.1996
+2,14,"Infarctus du myocarde","Sédentarité (aucun exercice 30j)",1.6234,9387,1.6234,0.0776
+1,14,"Diabète","Sédentarité (aucun exercice 30j)",1.6212,23899,1.6212,0.1674
+1,15,"Diabète","Obésité (IMC ≥ 30)",1.6086,28832,1.6086,0.1792
+4,6,"AVC","Cancer de la peau",1.5964,2472,1.5964,0.0471
+6,9,"Cancer de la peau","Arthrite",1.5882,19134,1.5882,0.1194
+1,9,"Diabète","Arthrite",1.5720,30965,1.5720,0.1805
+11,13,"Maladie rénale","Cholestérol élevé déclaré",1.5718,11848,1.5718,0.0707
+7,9,"Autre cancer","Arthrite",1.5715,26175,1.5715,0.1566
+4,13,"AVC","Cholestérol élevé déclaré",1.5430,10383,1.5430,0.0622
+3,14,"Maladie coronarienne","Sédentarité (aucun exercice 30j)",1.5378,8893,1.5378,0.0733
+6,8,"Cancer de la peau","BPCO / Bronchite chronique",1.5263,4263,1.5263,0.0652
+8,12,"BPCO / Bronchite chronique","Hypertension déclarée",1.5198,20456,1.5198,0.1083
+12,13,"Hypertension déclarée","Cholestérol élevé déclaré",1.4776,95488,1.4776,0.3985
+4,10,"AVC","Trouble dépressif",1.4755,5508,1.4755,0.0545
+6,13,"Cancer de la peau","Cholestérol élevé déclaré",1.4581,19552,1.4581,0.1111
+1,7,"Diabète","Autre cancer",1.4513,10123,1.4513,0.1010
+10,11,"Trouble dépressif","Maladie rénale",1.4416,6028,1.4416,0.0587
+8,13,"BPCO / Bronchite chronique","Cholestérol élevé déclaré",1.4386,17460,1.4386,0.1000
+9,12,"Arthrite","Hypertension déclarée",1.4307,83067,1.4307,0.3521
+4,5,"AVC","Asthme",1.4205,3872,1.4205,0.0491
+7,12,"Autre cancer","Hypertension déclarée",1.3906,28590,1.3906,0.1443
+5,11,"Asthme","Maladie rénale",1.3884,4239,1.3884,0.0525
+7,13,"Autre cancer","Cholestérol élevé déclaré",1.3869,25712,1.3869,0.1399
+9,13,"Arthrite","Cholestérol élevé déclaré",1.3866,72595,1.3866,0.3169
+6,12,"Cancer de la peau","Hypertension déclarée",1.3744,20439,1.3744,0.1063
+9,10,"Arthrite","Trouble dépressif",1.3346,38760,1.3346,0.2017
+5,9,"Asthme","Arthrite",1.3194,27979,1.3194,0.1562
+12,15,"Hypertension déclarée","Obésité (IMC ≥ 30)",1.3145,69446,1.3145,0.2934
+3,5,"Maladie coronarienne","Asthme",1.3141,4578,1.3141,0.0550
+9,14,"Arthrite","Sédentarité (aucun exercice 30j)",1.3003,45774,1.3003,0.2246
+14,15,"Sédentarité (aucun exercice 30j)","Obésité (IMC ≥ 30)",1.2940,41448,1.2940,0.2122
+11,15,"Maladie rénale","Obésité (IMC ≥ 30)",1.2836,7910,1.2836,0.0555
+10,15,"Trouble dépressif","Obésité (IMC ≥ 30)",1.2778,33768,1.2778,0.1832
+5,15,"Asthme","Obésité (IMC ≥ 30)",1.2772,24645,1.2772,0.1453
+1,5,"Diabète","Asthme",1.2739,11313,1.2739,0.1003
+2,5,"Infarctus du myocarde","Asthme",1.2663,4411,1.2663,0.0529
+12,14,"Hypertension déclarée","Sédentarité (aucun exercice 30j)",1.2632,54886,1.2632,0.2405
+3,10,"Maladie coronarienne","Trouble dépressif",1.2555,5990,1.2555,0.0567
+10,14,"Trouble dépressif","Sédentarité (aucun exercice 30j)",1.2500,27168,1.2500,0.1619
+8,15,"BPCO / Bronchite chronique","Obésité (IMC ≥ 30)",1.2328,12232,1.2328,0.0811
+9,15,"Arthrite","Obésité (IMC ≥ 30)",1.2323,52740,1.2323,0.2398
+10,16,"Trouble dépressif","Alcool excessif",1.2210,5891,1.2210,0.0556
+1,10,"Diabète","Trouble dépressif",1.2199,14837,1.2199,0.1115
+2,10,"Infarctus du myocarde","Trouble dépressif",1.2141,5792,1.2141,0.0547
+1,6,"Diabète","Cancer de la peau",1.2000,6054,1.2000,0.0670
+3,15,"Maladie coronarienne","Obésité (IMC ≥ 30)",1.1988,8429,1.1988,0.0582
+2,15,"Infarctus du myocarde","Obésité (IMC ≥ 30)",1.1780,8282,1.1780,0.0571
+7,14,"Autre cancer","Sédentarité (aucun exercice 30j)",1.1739,14633,1.1739,0.1025
+5,14,"Asthme","Sédentarité (aucun exercice 30j)",1.1665,18514,1.1665,0.1212
+13,15,"Cholestérol élevé déclaré","Obésité (IMC ≥ 30)",1.1663,55559,1.1663,0.2382
+10,13,"Trouble dépressif","Cholestérol élevé déclaré",1.1371,36759,1.1371,0.1748
+4,15,"AVC","Obésité (IMC ≥ 30)",1.1241,6184,1.1241,0.0435
+13,14,"Cholestérol élevé déclaré","Sédentarité (aucun exercice 30j)",1.1168,43758,1.1168,0.1971
+10,17,"Trouble dépressif","Binge drinking",1.1150,12039,1.1150,0.0932
+5,12,"Asthme","Hypertension déclarée",1.1084,29014,1.1084,0.1371
+5,7,"Asthme","Autre cancer",1.0874,8166,1.0874,0.0765
+5,13,"Asthme","Cholestérol élevé déclaré",1.0777,25439,1.0777,0.1286
+10,12,"Trouble dépressif","Hypertension déclarée",1.0687,38312,1.0687,0.1695

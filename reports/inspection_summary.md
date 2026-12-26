@@ -1,10 +1,11 @@
 # Rapport d'inspection — CDC BRFSS 2023 (données brutes)
 
-- **Date (UTC)** : `2026-12-24T14:41:02.542168+00:00`
-- **Source** : `C:\Users\kaoutar\healthrisk_analytics\data\intermediate\brfss2023_raw.parquet`
+- **Date (UTC)** : `2026-12-26T22:16:34.515278+00:00`
+- **Source** : `C:\Users\huawe\Desktop\healthrisk_analytics\data\intermediate\brfss2023_raw.parquet`
 - **Observations (lignes)** : **433,323** (attendu CDC : 433,323)
 - **Variables (colonnes)** : **350**
-- **Doublons sur `SEQNO`** : 406879
+- **Doublons sur `(_STATE, SEQNO)`** : 0
+- *(Info : collisions `SEQNO` seul inter-États = 406879)*
 - **Variables sélectionnées trouvées** : 48 / 48
 
 ## Taux de valeurs manquantes brutes (variables sélectionnées)

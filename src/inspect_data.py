@@ -96,12 +96,22 @@ def inspect_dataframe(df: DataFrame, source_label: str = str(RAW_PARQUET_PATH)) 
     # Tri par taux de valeurs manquantes décroissant
     null_summary.sort(key=lambda x: x["null_pct"], reverse=True)
 
-    # Détection de doublons éventuels sur SEQNO
+    # Détection de doublons éventuels sur la clé composite (_STATE, SEQNO)
+    # Note CDC BRFSS 2023 : SEQNO repart à 1 dans chaque État (_STATE).
     duplicate_seqno = None
+    duplicate_seqno_only = None
+    dedup_key_label = "SEQNO"
     if var_mapping.get("SEQNO"):
         seq_col = var_mapping["SEQNO"]
-        distinct_seq = df.select(seq_col).distinct().count()
-        duplicate_seqno = total_rows - distinct_seq
+        distinct_seq_only = df.select(seq_col).distinct().count()
+        duplicate_seqno_only = total_rows - distinct_seq_only
+        if var_mapping.get("_STATE"):
+            state_col = var_mapping["_STATE"]
+            distinct_composite = df.select(state_col, seq_col).distinct().count()
+            duplicate_seqno = total_rows - distinct_composite
+            dedup_key_label = f"({state_col}, {seq_col})"
+        else:
+            duplicate_seqno = duplicate_seqno_only
 
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -113,7 +123,9 @@ def inspect_dataframe(df: DataFrame, source_label: str = str(RAW_PARQUET_PATH)) 
             "matches_expected_rows": total_rows == EXPECTED_ROWS,
             "meets_min_cols": total_cols >= EXPECTED_COLS_MIN,
         },
+        "dedup_key": dedup_key_label,
         "duplicate_seqno_count": duplicate_seqno,
+        "duplicate_seqno_only_count": duplicate_seqno_only,
         "selected_variables_found_count": len(found_vars),
         "selected_variables_missing": missing_vars,
         "variable_mapping": var_mapping,
@@ -133,7 +145,8 @@ def write_inspection_markdown(report: dict, output_path: Path = INSPECTION_MD) -
         f"- **Source** : `{report['source']}`",
         f"- **Observations (lignes)** : **{dims['rows']:,}** (attendu CDC : {dims['expected_rows_cdc']:,})",
         f"- **Variables (colonnes)** : **{dims['columns']}**",
-        f"- **Doublons sur `SEQNO`** : {report['duplicate_seqno_count']}",
+        f"- **Doublons sur `{report.get('dedup_key', 'SEQNO')}`** : {report['duplicate_seqno_count']}",
+        f"- *(Info : collisions `SEQNO` seul inter-États = {report.get('duplicate_seqno_only_count', 'N/A')})*",
         f"- **Variables sélectionnées trouvées** : {report['selected_variables_found_count']} / "
         f"{len(report['variable_mapping'])}",
     ]

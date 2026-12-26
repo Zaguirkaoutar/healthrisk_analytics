@@ -13,3 +13,5 @@ data/raw/LLCP2023.XPT
 
 # Spark temporary checksum files
 *.crc
+target/
+data/nawal_streaming/

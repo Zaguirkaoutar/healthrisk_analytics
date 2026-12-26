@@ -91,6 +91,9 @@ object HealthRiskGraphX {
   private def escapeJson(s: String): String =
     s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "")
 
+  private def fmt(value: Double, decimals: Int): String =
+    String.format(java.util.Locale.US, s"%.${decimals}f", Double.box(value))
+
   private def writeTextFile(path: String, content: String): Unit = {
     val pw = new PrintWriter(new File(path), StandardCharsets.UTF_8.name())
     try {
@@ -213,7 +216,7 @@ object HealthRiskGraphX {
       val nodesCsvHeader = "vertex_id,code,label,node_type,prevalence_pct,count,degree,weighted_degree,connected_component,community,pagerank,triangles"
       val nodesCsvBody = nodesRows.map { case (vid, attr, deg, wDeg, cc, comm, pr, tri) =>
         val safeLbl = "\"" + attr.label.replace("\"", "'") + "\""
-        f"$vid,${attr.code},$safeLbl,${attr.nodeType},${attr.prevalencePct}%.2f,${attr.count},$deg,$wDeg%.4f,$cc,$comm,$pr%.4f,$tri"
+        s"$vid,${attr.code},$safeLbl,${attr.nodeType},${fmt(attr.prevalencePct, 2)},${attr.count},$deg,${fmt(wDeg, 4)},$cc,$comm,${fmt(pr, 4)},$tri"
       }
       writeTextFile(s"$outputDir/graphx_nodes.csv", (nodesCsvHeader +: nodesCsvBody).mkString("\n"))
 
@@ -223,7 +226,7 @@ object HealthRiskGraphX {
       val edgesCsvBody = parsedEdges.sortBy(-_.attr.weight).map { e =>
         val sLbl = "\"" + attrById.get(e.srcId).map(_.label).getOrElse(e.srcId.toString).replace("\"", "'") + "\""
         val dLbl = "\"" + attrById.get(e.dstId).map(_.label).getOrElse(e.dstId.toString).replace("\"", "'") + "\""
-        f"${e.srcId},${e.dstId},$sLbl,$dLbl,${e.attr.weight}%.4f,${e.attr.cooccurrenceCount},${e.attr.lift}%.4f,${e.attr.jaccard}%.4f"
+        s"${e.srcId},${e.dstId},$sLbl,$dLbl,${fmt(e.attr.weight, 4)},${e.attr.cooccurrenceCount},${fmt(e.attr.lift, 4)},${fmt(e.attr.jaccard, 4)}"
       }
       writeTextFile(s"$outputDir/graphx_edges.csv", (edgesCsvHeader +: edgesCsvBody).mkString("\n"))
 
@@ -240,7 +243,7 @@ object HealthRiskGraphX {
       }.mkString(", ")
 
       val topNodesJson = nodesRows.take(5).map { case (vid, attr, deg, wDeg, cc, comm, pr, tri) =>
-        f"""{"vertex_id": $vid, "label": "${escapeJson(attr.label)}", "degree": $deg, "weighted_degree": $wDeg%.4f, "pagerank": $pr%.4f, "community": $comm, "triangles": $tri}"""
+        s"""{"vertex_id": $vid, "label": "${escapeJson(attr.label)}", "degree": $deg, "weighted_degree": ${fmt(wDeg, 4)}, "pagerank": ${fmt(pr, 4)}, "community": $comm, "triangles": $tri}"""
       }.mkString(", ")
 
       val summaryJson =
