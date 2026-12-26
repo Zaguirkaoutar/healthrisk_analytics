@@ -1,0 +1,313 @@
+{
+  "generated_at_utc": "2026-12-24T14:46:40.233252+00:00",
+  "duration_seconds": 269.09,
+  "total_records": 26444,
+  "distinct_states_count": 7,
+  "operations_demonstrated": [
+    "map",
+    "filter",
+    "flatMap",
+    "mapValues",
+    "reduceByKey",
+    "groupByKey",
+    "join",
+    "sortBy",
+    "sortByKey",
+    "distinct",
+    "aggregate",
+    "count",
+    "take",
+    "collectAsMap"
+  ],
+  "genhlth_distribution": [
+    {
+      "categorie": "Très bonne",
+      "effectif": 8878,
+      "pct": 33.57
+    },
+    {
+      "categorie": "Bonne",
+      "effectif": 8710,
+      "pct": 32.94
+    },
+    {
+      "categorie": "Excellente",
+      "effectif": 3892,
+      "pct": 14.72
+    },
+    {
+      "categorie": "Passable",
+      "effectif": 3717,
+      "pct": 14.06
+    },
+    {
+      "categorie": "Mauvaise",
+      "effectif": 1167,
+      "pct": 4.41
+    }
+  ],
+  "diabetes_by_age_rdd": [
+    {
+      "code_age": 1,
+      "tranche_age": "18-24 ans",
+      "positifs": 12,
+      "total": 1578,
+      "taux_pct": 0.76
+    },
+    {
+      "code_age": 2,
+      "tranche_age": "25-29 ans",
+      "positifs": 34,
+      "total": 1419,
+      "taux_pct": 2.4
+    },
+    {
+      "code_age": 3,
+      "tranche_age": "30-34 ans",
+      "positifs": 36,
+      "total": 1715,
+      "taux_pct": 2.1
+    },
+    {
+      "code_age": 4,
+      "tranche_age": "35-39 ans",
+      "positifs": 77,
+      "total": 1871,
+      "taux_pct": 4.12
+    },
+    {
+      "code_age": 5,
+      "tranche_age": "40-44 ans",
+      "positifs": 125,
+      "total": 1942,
+      "taux_pct": 6.44
+    },
+    {
+      "code_age": 6,
+      "tranche_age": "45-49 ans",
+      "positifs": 177,
+      "total": 1830,
+      "taux_pct": 9.67
+    },
+    {
+      "code_age": 7,
+      "tranche_age": "50-54 ans",
+      "positifs": 304,
+      "total": 1998,
+      "taux_pct": 15.22
+    },
+    {
+      "code_age": 8,
+      "tranche_age": "55-59 ans",
+      "positifs": 375,
+      "total": 2089,
+      "taux_pct": 17.95
+    },
+    {
+      "code_age": 9,
+      "tranche_age": "60-64 ans",
+      "positifs": 478,
+      "total": 2460,
+      "taux_pct": 19.43
+    },
+    {
+      "code_age": 10,
+      "tranche_age": "65-69 ans",
+      "positifs": 543,
+      "total": 2559,
+      "taux_pct": 21.22
+    },
+    {
+      "code_age": 11,
+      "tranche_age": "70-74 ans",
+      "positifs": 550,
+      "total": 2415,
+      "taux_pct": 22.77
+    },
+    {
+      "code_age": 12,
+      "tranche_age": "75-79 ans",
+      "positifs": 386,
+      "total": 1714,
+      "taux_pct": 22.52
+    },
+    {
+      "code_age": 13,
+      "tranche_age": "80 ans et +",
+      "positifs": 312,
+      "total": 1573,
+      "taux_pct": 19.83
+    }
+  ],
+  "chronic_cooccurrence_pairs": [
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Trouble dépressif",
+      "cooccurrences": 2303,
+      "pct_population": 8.71
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Diabète",
+      "cooccurrences": 1752,
+      "pct_population": 6.63
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Asthme",
+      "cooccurrences": 1655,
+      "pct_population": 6.26
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Autre cancer",
+      "cooccurrences": 1493,
+      "pct_population": 5.65
+    },
+    {
+      "maladie_1": "Asthme",
+      "maladie_2": "Trouble dépressif",
+      "cooccurrences": 1449,
+      "pct_population": 5.48
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Cancer de la peau",
+      "cooccurrences": 1185,
+      "pct_population": 4.48
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "BPCO / Bronchite chronique",
+      "cooccurrences": 1066,
+      "pct_population": 4.03
+    },
+    {
+      "maladie_1": "Autre cancer",
+      "maladie_2": "Cancer de la peau",
+      "cooccurrences": 919,
+      "pct_population": 3.48
+    },
+    {
+      "maladie_1": "Diabète",
+      "maladie_2": "Trouble dépressif",
+      "cooccurrences": 868,
+      "pct_population": 3.28
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Maladie coronarienne / Angine",
+      "cooccurrences": 730,
+      "pct_population": 2.76
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Infarctus du myocarde",
+      "cooccurrences": 729,
+      "pct_population": 2.76
+    },
+    {
+      "maladie_1": "Asthme",
+      "maladie_2": "BPCO / Bronchite chronique",
+      "cooccurrences": 687,
+      "pct_population": 2.6
+    },
+    {
+      "maladie_1": "Arthrite",
+      "maladie_2": "Maladie rénale",
+      "cooccurrences": 682,
+      "pct_population": 2.58
+    },
+    {
+      "maladie_1": "BPCO / Bronchite chronique",
+      "maladie_2": "Trouble dépressif",
+      "cooccurrences": 673,
+      "pct_population": 2.55
+    },
+    {
+      "maladie_1": "Asthme",
+      "maladie_2": "Diabète",
+      "cooccurrences": 643,
+      "pct_population": 2.43
+    }
+  ],
+  "top_states_rdd_join": [
+    {
+      "code_fips": 53,
+      "etat": "Washington",
+      "effectif": 9095
+    },
+    {
+      "code_fips": 4,
+      "etat": "Arizona",
+      "effectif": 6511
+    },
+    {
+      "code_fips": 1,
+      "etat": "Alabama",
+      "effectif": 4362
+    },
+    {
+      "code_fips": 24,
+      "etat": "Maryland",
+      "effectif": 4000
+    },
+    {
+      "code_fips": 12,
+      "etat": "Floride",
+      "effectif": 1219
+    },
+    {
+      "code_fips": 2,
+      "etat": "Alaska",
+      "effectif": 1163
+    },
+    {
+      "code_fips": 36,
+      "etat": "New York",
+      "effectif": 94
+    }
+  ],
+  "bmi_stats_aggregate": {
+    "count": 24131,
+    "mean": 28.47,
+    "std": 6.44,
+    "min": 12.28,
+    "max": 88.81
+  },
+  "smoking_diabetes_rdd": [
+    {
+      "code_tabac": 1,
+      "statut_tabac": "Fumeur quotidien",
+      "diabetiques": 246,
+      "total": 1690,
+      "taux_pct": 14.56
+    },
+    {
+      "code_tabac": 2,
+      "statut_tabac": "Fumeur occasionnel",
+      "diabetiques": 105,
+      "total": 835,
+      "taux_pct": 12.57
+    },
+    {
+      "code_tabac": 3,
+      "statut_tabac": "Ancien fumeur",
+      "diabetiques": 1121,
+      "total": 6538,
+      "taux_pct": 17.15
+    },
+    {
+      "code_tabac": 4,
+      "statut_tabac": "Non-fumeur",
+      "diabetiques": 1855,
+      "total": 15491,
+      "taux_pct": 11.97
+    }
+  ],
+  "reduceByKey_vs_groupByKey": {
+    "reduceByKey_seconds": 12.452,
+    "groupByKey_seconds": 18.667,
+    "explanation": "reduceByKey agrège localement sur chaque partition avant le shuffle réseau, contrairement à groupByKey qui transfère toutes les valeurs."
+  }
+}
