@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-24T14:41:02.542168+00:00",
-  "source": "C:\\Users\\kaoutar\\healthrisk_analytics\\data\\intermediate\\brfss2023_raw.parquet",
+  "generated_at_utc": "2026-12-26T22:16:34.515278+00:00",
+  "source": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\data\\intermediate\\brfss2023_raw.parquet",
   "dimensions": {
     "rows": 433323,
     "columns": 350,
@@ -8,7 +8,9 @@
     "matches_expected_rows": true,
     "meets_min_cols": true
   },
-  "duplicate_seqno_count": 406879,
+  "dedup_key": "(_STATE, SEQNO)",
+  "duplicate_seqno_count": 0,
+  "duplicate_seqno_only_count": 406879,
   "selected_variables_found_count": 48,
   "selected_variables_missing": [],
   "variable_mapping": {

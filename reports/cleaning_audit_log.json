@@ -1,33 +1,33 @@
 {
-  "generated_at_utc": "2026-12-24T14:41:58.857851+00:00",
-  "duration_seconds": 55.94,
+  "generated_at_utc": "2026-12-26T22:17:10.239756+00:00",
+  "duration_seconds": 35.4,
   "rows_before": 433323,
-  "rows_after": 26444,
-  "duplicates_removed": 406879,
+  "rows_after": 433323,
+  "duplicates_removed": 0,
   "columns_before": 350,
   "columns_after": 70,
   "missing_expected_variables": [],
   "rules_applied": [
     {
-      "column": "SEQNO",
+      "column": "(_STATE, SEQNO)",
       "rule_type": "deduplication",
-      "description": "Suppression des doublons éventuels sur SEQNO",
-      "affected_rows": 406879,
-      "affected_pct": 93.897
+      "description": "Suppression des doublons éventuels sur (_STATE, SEQNO)",
+      "affected_rows": 0,
+      "affected_pct": 0.0
     },
     {
       "column": "PHYSHLTH",
       "rule_type": "special_code_zero",
       "description": "Code 88 (Aucun jour) recodé en 0",
-      "affected_rows": 15556,
-      "affected_pct": 3.59
+      "affected_rows": 256565,
+      "affected_pct": 59.209
     },
     {
       "column": "PHYSHLTH",
       "rule_type": "special_code_null",
       "description": "Codes 77 (NSP) / 99 (Refus) recodés en NULL",
-      "affected_rows": 588,
-      "affected_pct": 0.136
+      "affected_rows": 10782,
+      "affected_pct": 2.488
     },
     {
       "column": "PHYSHLTH",
@@ -40,15 +40,15 @@
       "column": "MENTHLTH",
       "rule_type": "special_code_zero",
       "description": "Code 88 (Aucun jour) recodé en 0",
-      "affected_rows": 15131,
-      "affected_pct": 3.492
+      "affected_rows": 257026,
+      "affected_pct": 59.315
     },
     {
       "column": "MENTHLTH",
       "rule_type": "special_code_null",
       "description": "Codes 77 (NSP) / 99 (Refus) recodés en NULL",
-      "affected_rows": 451,
-      "affected_pct": 0.104
+      "affected_rows": 8105,
+      "affected_pct": 1.87
     },
     {
       "column": "MENTHLTH",
@@ -61,15 +61,15 @@
       "column": "POORHLTH",
       "rule_type": "special_code_zero",
       "description": "Code 88 (Aucun jour) recodé en 0",
-      "affected_rows": 7769,
-      "affected_pct": 1.793
+      "affected_rows": 128905,
+      "affected_pct": 29.748
     },
     {
       "column": "POORHLTH",
       "rule_type": "special_code_null",
       "description": "Codes 77 (NSP) / 99 (Refus) recodés en NULL",
-      "affected_rows": 307,
-      "affected_pct": 0.071
+      "affected_rows": 5693,
+      "affected_pct": 1.314
     },
     {
       "column": "POORHLTH",
@@ -82,8 +82,8 @@
       "column": "_DRNKWK2",
       "rule_type": "special_code_null",
       "description": "Codes [99900] recodés en NULL",
-      "affected_rows": 1737,
-      "affected_pct": 0.401
+      "affected_rows": 32825,
+      "affected_pct": 7.575
     },
     {
       "column": "_DRNKWK2",
@@ -103,197 +103,197 @@
       "column": "GENHLTH",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 80,
-      "affected_pct": 0.018
+      "affected_rows": 1258,
+      "affected_pct": 0.29
     },
     {
       "column": "DIABETE4",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 71,
-      "affected_pct": 0.016
+      "affected_rows": 979,
+      "affected_pct": 0.226
     },
     {
       "column": "CVDINFR4",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 143,
-      "affected_pct": 0.033
+      "affected_rows": 2565,
+      "affected_pct": 0.592
     },
     {
       "column": "CVDCRHD4",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 211,
-      "affected_pct": 0.049
+      "affected_rows": 4228,
+      "affected_pct": 0.976
     },
     {
       "column": "CVDSTRK3",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 97,
-      "affected_pct": 0.022
+      "affected_rows": 1470,
+      "affected_pct": 0.339
     },
     {
       "column": "ASTHMA3",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 118,
-      "affected_pct": 0.027
+      "affected_rows": 1698,
+      "affected_pct": 0.392
     },
     {
       "column": "CHCSCNC1",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 155,
-      "affected_pct": 0.036
+      "affected_rows": 2927,
+      "affected_pct": 0.675
     },
     {
       "column": "CHCOCNC1",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 135,
-      "affected_pct": 0.031
+      "affected_rows": 2334,
+      "affected_pct": 0.539
     },
     {
       "column": "CHCCOPD3",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 118,
-      "affected_pct": 0.027
+      "affected_rows": 2063,
+      "affected_pct": 0.476
     },
     {
       "column": "HAVARTH4",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 162,
-      "affected_pct": 0.037
+      "affected_rows": 2556,
+      "affected_pct": 0.59
     },
     {
       "column": "ADDEPEV3",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 145,
-      "affected_pct": 0.033
+      "affected_rows": 2584,
+      "affected_pct": 0.596
     },
     {
       "column": "CHCKDNY2",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 109,
-      "affected_pct": 0.025
+      "affected_rows": 1889,
+      "affected_pct": 0.436
     },
     {
       "column": "SMOKE100",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 141,
-      "affected_pct": 0.033
+      "affected_rows": 2894,
+      "affected_pct": 0.668
     },
     {
       "column": "USENOW3",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 45,
-      "affected_pct": 0.01
+      "affected_rows": 845,
+      "affected_pct": 0.195
     },
     {
       "column": "EXERANY2",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 54,
-      "affected_pct": 0.012
+      "affected_rows": 1249,
+      "affected_pct": 0.288
     },
     {
       "column": "CHECKUP1",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 335,
-      "affected_pct": 0.077
+      "affected_rows": 5779,
+      "affected_pct": 1.334
     },
     {
       "column": "MEDCOST1",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 86,
-      "affected_pct": 0.02
+      "affected_rows": 1536,
+      "affected_pct": 0.354
     },
     {
       "column": "PERSDOC3",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 272,
-      "affected_pct": 0.063
+      "affected_rows": 4231,
+      "affected_pct": 0.976
     },
     {
       "column": "MARITAL",
       "rule_type": "special_code_null",
       "description": "Codes 7 (Ne sait pas) / 9 (Refus) -> NULL",
-      "affected_rows": 337,
-      "affected_pct": 0.078
+      "affected_rows": 4282,
+      "affected_pct": 0.988
     },
     {
       "column": "_RFHYPE6",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 117,
-      "affected_pct": 0.027
+      "affected_rows": 1919,
+      "affected_pct": 0.443
     },
     {
       "column": "_RFCHOL3",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 189,
-      "affected_pct": 0.044
+      "affected_rows": 3273,
+      "affected_pct": 0.755
     },
     {
       "column": "_SMOKER3",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 1109,
-      "affected_pct": 0.256
+      "affected_rows": 23062,
+      "affected_pct": 5.322
     },
     {
       "column": "_TOTINDA",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 54,
-      "affected_pct": 0.012
+      "affected_rows": 1251,
+      "affected_pct": 0.289
     },
     {
       "column": "_RFDRHV8",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 1737,
-      "affected_pct": 0.401
+      "affected_rows": 32825,
+      "affected_pct": 7.575
     },
     {
       "column": "_RFBING6",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 1766,
-      "affected_pct": 0.408
+      "affected_rows": 33409,
+      "affected_pct": 7.71
     },
     {
       "column": "_EDUCAG",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 168,
-      "affected_pct": 0.039
+      "affected_rows": 2325,
+      "affected_pct": 0.537
     },
     {
       "column": "_INCOMG1",
       "rule_type": "special_code_null",
       "description": "Code 9 (NSP / Refus / Manquant) -> NULL",
-      "affected_rows": 5007,
-      "affected_pct": 1.155
+      "affected_rows": 86623,
+      "affected_pct": 19.99
     },
     {
       "column": "_AGEG5YR",
       "rule_type": "special_code_null",
       "description": "Codes spéciaux [14] -> NULL",
-      "affected_rows": 487,
-      "affected_pct": 0.112
+      "affected_rows": 7779,
+      "affected_pct": 1.795
     },
     {
       "column": "_MICHD",
@@ -306,253 +306,253 @@
       "column": "PRIMINS1",
       "rule_type": "special_code_null",
       "description": "Codes spéciaux [77, 99] -> NULL",
-      "affected_rows": 1106,
-      "affected_pct": 0.255
+      "affected_rows": 18669,
+      "affected_pct": 4.308
     },
     {
       "column": "ALCDAY4",
       "rule_type": "special_code_null",
       "description": "Codes spéciaux [777, 999] -> NULL",
-      "affected_rows": 277,
-      "affected_pct": 0.064
+      "affected_rows": 4496,
+      "affected_pct": 1.038
     },
     {
       "column": "WEIGHT2",
       "rule_type": "special_code_null",
       "description": "Codes spéciaux [7777, 9999] -> NULL",
-      "affected_rows": 1417,
-      "affected_pct": 0.327
+      "affected_rows": 23531,
+      "affected_pct": 5.43
     },
     {
       "column": "HEIGHT3",
       "rule_type": "special_code_null",
       "description": "Codes spéciaux [7777, 9999] -> NULL",
-      "affected_rows": 661,
-      "affected_pct": 0.153
+      "affected_rows": 10465,
+      "affected_pct": 2.415
     },
     {
       "column": "_BMI5 -> BMI",
       "rule_type": "scaling_and_outlier",
       "description": "Division par 100.0 ; IMC hors [10.0, 90.0] -> NULL",
-      "affected_rows": 2,
-      "affected_pct": 0.0
+      "affected_rows": 26,
+      "affected_pct": 0.006
     }
   ],
   "null_summary_after": [
     {
       "column": "POORHLTH",
-      "null_count": 11010,
-      "null_pct": 41.64
+      "null_count": 186846,
+      "null_pct": 43.12
     },
     {
       "column": "_INCOMG1",
-      "null_count": 5007,
-      "null_pct": 18.93
+      "null_count": 86623,
+      "null_pct": 19.99
     },
     {
       "column": "_RFCHOL3",
-      "null_count": 3420,
-      "null_pct": 12.93
+      "null_count": 55084,
+      "null_pct": 12.71
     },
     {
       "column": "BMI",
-      "null_count": 2313,
-      "null_pct": 8.75
+      "null_count": 40561,
+      "null_pct": 9.36
     },
     {
       "column": "_BMI5",
-      "null_count": 2311,
-      "null_pct": 8.74
+      "null_count": 40535,
+      "null_pct": 9.35
     },
     {
       "column": "_BMI5CAT",
-      "null_count": 2311,
-      "null_pct": 8.74
+      "null_count": 40535,
+      "null_pct": 9.35
     },
     {
       "column": "WEIGHT2",
-      "null_count": 1915,
-      "null_pct": 7.24
+      "null_count": 34142,
+      "null_pct": 7.88
     },
     {
       "column": "_RFBING6",
-      "null_count": 1766,
-      "null_pct": 6.68
+      "null_count": 33409,
+      "null_pct": 7.71
     },
     {
       "column": "_DRNKWK2",
-      "null_count": 1737,
-      "null_pct": 6.57
+      "null_count": 32825,
+      "null_pct": 7.58
     },
     {
       "column": "_RFDRHV8",
-      "null_count": 1737,
-      "null_pct": 6.57
+      "null_count": 32825,
+      "null_pct": 7.58
     },
     {
       "column": "DRINKS_PER_WEEK",
-      "null_count": 1737,
-      "null_pct": 6.57
+      "null_count": 32825,
+      "null_pct": 7.58
     },
     {
       "column": "ALCDAY4",
-      "null_count": 1571,
-      "null_pct": 5.94
-    },
-    {
-      "column": "HEIGHT3",
-      "null_count": 1217,
-      "null_pct": 4.6
+      "null_count": 29940,
+      "null_pct": 6.91
     },
     {
       "column": "_SMOKER3",
-      "null_count": 1109,
-      "null_pct": 4.19
-    },
-    {
-      "column": "PRIMINS1",
-      "null_count": 1106,
-      "null_pct": 4.18
+      "null_count": 23062,
+      "null_pct": 5.32
     },
     {
       "column": "SMOKE100",
-      "null_count": 1089,
-      "null_pct": 4.12
+      "null_count": 22568,
+      "null_pct": 5.21
+    },
+    {
+      "column": "HEIGHT3",
+      "null_count": 22114,
+      "null_pct": 5.1
     },
     {
       "column": "USENOW3",
-      "null_count": 1030,
-      "null_pct": 3.9
+      "null_count": 21282,
+      "null_pct": 4.91
+    },
+    {
+      "column": "PRIMINS1",
+      "null_count": 18674,
+      "null_pct": 4.31
     },
     {
       "column": "DIABETES_BIN",
-      "null_count": 828,
-      "null_pct": 3.13
+      "null_count": 14831,
+      "null_pct": 3.42
     },
     {
       "column": "PHYSHLTH",
-      "null_count": 588,
-      "null_pct": 2.22
-    },
-    {
-      "column": "_AGEG5YR",
-      "null_count": 487,
-      "null_pct": 1.84
+      "null_count": 10785,
+      "null_pct": 2.49
     },
     {
       "column": "MENTHLTH",
-      "null_count": 451,
-      "null_pct": 1.71
+      "null_count": 8108,
+      "null_pct": 1.87
     },
     {
-      "column": "MARITAL",
-      "null_count": 337,
-      "null_pct": 1.27
+      "column": "_AGEG5YR",
+      "null_count": 7779,
+      "null_pct": 1.8
     },
     {
       "column": "CHECKUP1",
-      "null_count": 335,
-      "null_pct": 1.27
-    },
-    {
-      "column": "PERSDOC3",
-      "null_count": 272,
-      "null_pct": 1.03
+      "null_count": 5781,
+      "null_pct": 1.33
     },
     {
       "column": "_MICHD",
-      "null_count": 229,
-      "null_pct": 0.87
+      "null_count": 4585,
+      "null_pct": 1.06
     },
     {
       "column": "CHD_MI_BIN",
-      "null_count": 229,
-      "null_pct": 0.87
+      "null_count": 4585,
+      "null_pct": 1.06
+    },
+    {
+      "column": "MARITAL",
+      "null_count": 4289,
+      "null_pct": 0.99
     },
     {
       "column": "CVDCRHD4",
-      "null_count": 211,
-      "null_pct": 0.8
+      "null_count": 4231,
+      "null_pct": 0.98
     },
     {
-      "column": "_EDUCAG",
-      "null_count": 168,
-      "null_pct": 0.64
-    },
-    {
-      "column": "HAVARTH4",
-      "null_count": 162,
-      "null_pct": 0.61
+      "column": "PERSDOC3",
+      "null_count": 4234,
+      "null_pct": 0.98
     },
     {
       "column": "CHCSCNC1",
-      "null_count": 155,
-      "null_pct": 0.59
+      "null_count": 2930,
+      "null_pct": 0.68
     },
     {
       "column": "ADDEPEV3",
-      "null_count": 145,
-      "null_pct": 0.55
+      "null_count": 2587,
+      "null_pct": 0.6
     },
     {
       "column": "CVDINFR4",
-      "null_count": 143,
-      "null_pct": 0.54
+      "null_count": 2568,
+      "null_pct": 0.59
+    },
+    {
+      "column": "HAVARTH4",
+      "null_count": 2560,
+      "null_pct": 0.59
     },
     {
       "column": "CHCOCNC1",
-      "null_count": 135,
-      "null_pct": 0.51
+      "null_count": 2337,
+      "null_pct": 0.54
     },
     {
-      "column": "ASTHMA3",
-      "null_count": 118,
-      "null_pct": 0.45
+      "column": "_EDUCAG",
+      "null_count": 2325,
+      "null_pct": 0.54
     },
     {
       "column": "CHCCOPD3",
-      "null_count": 118,
-      "null_pct": 0.45
-    },
-    {
-      "column": "_RFHYPE6",
-      "null_count": 117,
-      "null_pct": 0.44
+      "null_count": 2066,
+      "null_pct": 0.48
     },
     {
       "column": "CHCKDNY2",
-      "null_count": 109,
-      "null_pct": 0.41
+      "null_count": 1892,
+      "null_pct": 0.44
     },
     {
-      "column": "CVDSTRK3",
-      "null_count": 97,
-      "null_pct": 0.37
+      "column": "_RFHYPE6",
+      "null_count": 1919,
+      "null_pct": 0.44
+    },
+    {
+      "column": "ASTHMA3",
+      "null_count": 1701,
+      "null_pct": 0.39
     },
     {
       "column": "MEDCOST1",
-      "null_count": 86,
-      "null_pct": 0.33
+      "null_count": 1538,
+      "null_pct": 0.35
+    },
+    {
+      "column": "CVDSTRK3",
+      "null_count": 1474,
+      "null_pct": 0.34
     },
     {
       "column": "GENHLTH",
-      "null_count": 80,
-      "null_pct": 0.3
-    },
-    {
-      "column": "DIABETE4",
-      "null_count": 71,
-      "null_pct": 0.27
+      "null_count": 1262,
+      "null_pct": 0.29
     },
     {
       "column": "EXERANY2",
-      "null_count": 54,
-      "null_pct": 0.2
+      "null_count": 1251,
+      "null_pct": 0.29
     },
     {
       "column": "_TOTINDA",
-      "null_count": 54,
-      "null_pct": 0.2
+      "null_count": 1251,
+      "null_pct": 0.29
+    },
+    {
+      "column": "DIABETE4",
+      "null_count": 984,
+      "null_pct": 0.23
     },
     {
       "column": "_STATE",

@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-12-26T22:01:15.951292400Z",
+  "duration_seconds": 19.928,
+  "engine": "Apache Spark GraphX (Scala 2.12 / Spark 3.5)",
+  "is_synthetic": true,
+  "data_source_label": "Jeu synth?tique provisoire (3 000 lignes)",
+  "min_weight_threshold": 1.050,
+  "metrics": {
+    "num_vertices": 17,
+    "num_edges": 93,
+    "density": 0.6838,
+    "avg_degree": 10.941,
+    "isolated_vertices": 0,
+    "num_connected_components": 1,
+    "num_communities_lpa": 2
+  },
+  "connected_components": [{"component_id": 1, "size": 17}],
+  "communities_lpa": [{"community_id": 8, "size": 16}, {"community_id": 17, "size": 1}],
+  "top_nodes": [{"vertex_id": 1, "label": "Diabète", "degree": 13, "weighted_degree": 26.1184, "pagerank": 0.4033, "community": 8, "triangles": 71}, {"vertex_id": 3, "label": "Maladie coronarienne", "degree": 13, "weighted_degree": 25.6632, "pagerank": 0.4629, "community": 8, "triangles": 71}, {"vertex_id": 2, "label": "Infarctus du myocarde", "degree": 12, "weighted_degree": 24.8749, "pagerank": 0.4297, "community": 8, "triangles": 62}, {"vertex_id": 4, "label": "AVC", "degree": 12, "weighted_degree": 23.2705, "pagerank": 0.4985, "community": 8, "triangles": 52}, {"vertex_id": 12, "label": "Hypertension déclarée", "degree": 13, "weighted_degree": 22.9710, "pagerank": 1.1694, "community": 8, "triangles": 71}],
+  "limits": "Le graphe décrit des co-occurrences statistiques (Lift / Jaccard) et non une causalité médicale. Label Propagation peut varier selon la densité du graphe."
+}

@@ -1,18 +1,18 @@
 vertex_id,code,label,node_type,prevalence_pct,count
-1,DIABETES_BIN,Diabète,maladie_chronique,13.06,3454
-2,CVDINFR4,Infarctus du myocarde,maladie_chronique,4.88,1291
-3,CVDCRHD4,Maladie coronarienne,maladie_chronique,4.71,1246
-4,CVDSTRK3,AVC,maladie_chronique,3.99,1055
-5,ASTHMA3,Asthme,maladie_chronique,15.43,4079
-6,CHCSCNC1,Cancer de la peau,maladie_chronique,8.58,2269
-7,CHCOCNC1,Autre cancer,maladie_chronique,11.0,2908
-8,CHCCOPD3,BPCO / Bronchite chronique,maladie_chronique,6.63,1752
-9,HAVARTH4,Arthrite,maladie_chronique,31.07,8216
-10,ADDEPEV3,Trouble dépressif,maladie_chronique,20.95,5539
-11,CHCKDNY2,Maladie rénale,maladie_chronique,4.33,1144
-12,_RFHYPE6,Hypertension déclarée,facteur_risque,39.2,10367
-13,_RFCHOL3,Cholestérol élevé déclaré,facteur_risque,36.34,9609
-14,_TOTINDA,Sédentarité (aucun exercice 30j),facteur_risque,21.11,5583
-15,_BMI5CAT,Obésité (IMC ≥ 30),facteur_risque,30.19,7983
-16,_RFDRHV8,Alcool excessif,facteur_risque,5.96,1577
-17,_RFBING6,Binge drinking,facteur_risque,12.75,3371
+1,DIABETES_BIN,Diabète,maladie_chronique,13.8,59786
+2,CVDINFR4,Infarctus du myocarde,maladie_chronique,5.41,23451
+3,CVDCRHD4,Maladie coronarienne,maladie_chronique,5.41,23454
+4,CVDSTRK3,AVC,maladie_chronique,4.23,18350
+5,ASTHMA3,Asthme,maladie_chronique,14.85,64366
+6,CHCSCNC1,Cancer de la peau,maladie_chronique,8.44,36567
+7,CHCOCNC1,Autre cancer,maladie_chronique,11.67,50555
+8,CHCCOPD3,BPCO / Bronchite chronique,maladie_chronique,7.64,33097
+9,HAVARTH4,Arthrite,maladie_chronique,32.95,142764
+10,ADDEPEV3,Trouble dépressif,maladie_chronique,20.34,88149
+11,CHCKDNY2,Maladie rénale,maladie_chronique,4.74,20555
+12,_RFHYPE6,Hypertension déclarée,facteur_risque,40.67,176222
+13,_RFCHOL3,Cholestérol élevé déclaré,facteur_risque,36.67,158906
+14,_TOTINDA,Sédentarité (aucun exercice 30j),facteur_risque,24.66,106845
+15,_BMI5CAT,Obésité (IMC ≥ 30),facteur_risque,29.98,129906
+16,_RFDRHV8,Alcool excessif,facteur_risque,5.47,23718
+17,_RFBING6,Binge drinking,facteur_risque,12.25,53076

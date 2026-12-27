@@ -114,6 +114,13 @@ STREAMING_WINDOWS_CSV = NAWAL_STREAMING_REPORTS_DIR / "streaming_windows.csv"
 STREAMING_AGE_CSV = NAWAL_STREAMING_REPORTS_DIR / "streaming_by_age.csv"
 STREAMING_EVENTS_CSV = NAWAL_STREAMING_REPORTS_DIR / "streaming_recent_events.csv"
 
+# Démo temps réel "Montre connectée" (données synthétiques locales, sans Kafka)
+NAWAL_WEARABLE_INPUT_DIR = NAWAL_STREAMING_DATA_DIR / "wearable_input"
+NAWAL_WEARABLE_CHECKPOINT_DIR = NAWAL_STREAMING_DATA_DIR / "wearable_checkpoint"
+WEARABLE_LATEST_JSON = NAWAL_STREAMING_REPORTS_DIR / "wearable_latest.json"
+WEARABLE_WINDOWS_CSV = NAWAL_STREAMING_REPORTS_DIR / "wearable_windows.csv"
+WEARABLE_HISTORY_CSV = NAWAL_STREAMING_REPORTS_DIR / "wearable_history.csv"
+
 
 def ensure_nawal_directories() -> None:
     """Crée les répertoires de travail propres à Nawal (ne touche pas à data/processed)."""
@@ -125,6 +132,8 @@ def ensure_nawal_directories() -> None:
         NAWAL_STREAMING_DATA_DIR,
         NAWAL_STREAMING_INPUT_DIR,
         NAWAL_STREAMING_CHECKPOINT_DIR,
+        NAWAL_WEARABLE_INPUT_DIR,
+        NAWAL_WEARABLE_CHECKPOINT_DIR,
     ]:
         folder.mkdir(parents=True, exist_ok=True)
 
@@ -336,6 +345,12 @@ DISCLAIMER_STREAMING = (
     "en aucun cas d'un flux médical réel ni de mesures de patients."
 )
 
+DISCLAIMER_WEARABLE = (
+    "DONNÉES 100 % SYNTHÉTIQUES (SIMULATION MONTRE CONNECTÉE) : les fréquences cardiaques, "
+    "taux de SpO2, pas et activités sont générés artificiellement pour des participants fictifs. "
+    "Les alertes de seuil sont purement pédagogiques et NE constituent PAS un diagnostic médical."
+)
+
 # ---------------------------------------------------------------------------
 # Création sécurisée de SparkSession pour Nawal (sans modifier src/spark_session.py)
 # ---------------------------------------------------------------------------
@@ -372,9 +387,9 @@ def _ensure_compatible_runtime_env() -> None:
 
 def get_nawal_spark_session(
     app_name: str = "HealthRiskAnalytics_Nawal",
-    master: str = "local[*]",
-    driver_memory: str = "4g",
-    shuffle_partitions: str = "4",
+    master: str = "local[2]",
+    driver_memory: str = "2g",
+    shuffle_partitions: str = "8",
 ):
     """
     Crée ou récupère une SparkSession locale stable sous Windows 11.

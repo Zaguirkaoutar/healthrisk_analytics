@@ -1,6 +1,6 @@
 code_sante,sante_generale,effectif,pourcentage,imc_moyen,jours_phys_moy
-1,Excellente,3892,14.76,25.97,1.06
-2,Très bonne,8878,33.67,27.39,1.65
-3,Bonne,8710,33.04,29.53,3.45
-4,Passable,3717,14.10,30.72,10.6
-5,Mauvaise,1167,4.43,30.08,22.73
+1,Excellente,63410,14.68,25.95,1.02
+2,Très bonne,142115,32.89,27.5,1.67
+3,Bonne,144209,33.38,29.4,3.44
+4,Passable,61955,14.34,30.59,11.02
+5,Mauvaise,20372,4.72,30.36,23.62

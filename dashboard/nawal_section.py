@@ -25,11 +25,15 @@ from src.nawal_config import (
     DISCLAIMER_STREAMING,
     DISCLAIMER_SURVEY,
     DISCLAIMER_SYNTHETIC,
+    DISCLAIMER_WEARABLE,
     STREAMING_AGE_CSV,
     STREAMING_EVENTS_CSV,
     STREAMING_METRICS_JSON,
     STREAMING_WINDOWS_CSV,
     SUPPORTED_TARGETS,
+    WEARABLE_HISTORY_CSV,
+    WEARABLE_LATEST_JSON,
+    WEARABLE_WINDOWS_CSV,
     get_clustering_report_path,
     get_ml_report_path,
 )
@@ -725,10 +729,181 @@ def _render_streaming_tab() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Onglet 6 : Montre en direct (temps réel synthétique via Spark Structured Streaming)
+# ---------------------------------------------------------------------------
+@st.fragment(run_every="2s")
+def _render_wearable_live_fragment() -> None:
+    """Rafraîchit toutes les 2 s uniquement le panneau 'Montre en direct'."""
+    latest = _load_json(WEARABLE_LATEST_JSON)
+    if not latest:
+        st.info(
+            "Aucun flux montre connectée actif pour le moment. Lancez le simulateur et "
+            "le consommateur Spark dans deux terminaux PowerShell distincts :",
+            title="En attente du flux synthétique",
+        )
+        st.markdown("**Terminal 1 — Simulateur montre connectée (données synthétiques) :**")
+        st.code(
+            ".venv\\Scripts\\python.exe -m src.nawal_wearable_simulator --participants 4 --interval 1",
+            language="powershell",
+        )
+        st.markdown("**Terminal 2 — Spark Structured Streaming (local[2], 1,5 Go RAM) :**")
+        st.code(
+            ".venv\\Scripts\\python.exe -m src.nawal_streaming --mode wearable --driver-memory 1536m",
+            language="powershell",
+        )
+        return
+
+    stats = latest.get("stats", {})
+    thr = latest.get("thresholds", {"hr_high_bpm": 120.0, "hr_low_bpm": 50.0, "spo2_low_pct": 94.0})
+    participants = latest.get("participants", [])
+    alerts = latest.get("alerts", [])
+
+    m1, m2, m3, m4, m5 = st.columns(5)
+    m1.metric("Participants fictifs", str(stats.get("active_participants", 0)))
+    m2.metric("Batch Spark", f"#{latest.get('batch_id', 0)}")
+    m3.metric("Événements reçus (~)", f"{stats.get('approx_total_events', 0):,}".replace(",", " "))
+    m4.metric("Fenêtres 30 s actives", str(stats.get("active_windows", 0)))
+    m5.metric("Alertes actives", str(stats.get("active_alerts", 0)))
+
+    updated_txt = str(latest.get("updated_at_utc", ""))[:19].replace("T", " ")
+    st.caption(
+        f"Dernière mise à jour Spark (UTC) : `{updated_txt}` | "
+        f"Fenêtre : `{latest.get('window_duration', '30 seconds')}` / glissement : `{latest.get('slide_duration', '10 seconds')}` | "
+        f"Seuils : FC > `{thr['hr_high_bpm']:.0f}` ou < `{thr['hr_low_bpm']:.0f}` bpm, SpO2 < `{thr['spo2_low_pct']:.0f} %`"
+    )
+
+    # Valeurs actuelles par participant (cartes bordées, statut explicite texte + icône)
+    if participants:
+        st.subheader("Valeurs actuelles par participant (données synthétiques)")
+        p_cols = st.columns(len(participants))
+        for col, p in zip(p_cols, participants):
+            with col:
+                with st.container(border=True):
+                    status_badge = (
+                        ":material/warning: **ALERTE**"
+                        if p.get("alert")
+                        else ":material/check_circle: **Normal**"
+                    )
+                    st.markdown(f"**{p['participant_label']}** (`{p['participant_id']}`)")
+                    st.markdown(status_badge)
+                    st.metric(
+                        "Fréquence cardiaque",
+                        f"{p['heart_rate_bpm']:.0f} bpm",
+                        help=f"Moyenne fenêtre 30 s : {p['win30s_avg_hr']:.1f} bpm",
+                    )
+                    st.metric(
+                        "SpO2 simulée",
+                        f"{p['spo2_pct']:.1f} %",
+                        help=f"Moyenne fenêtre 30 s : {p['win30s_avg_spo2']:.1f} %",
+                    )
+                    st.caption(
+                        f"Moy. 30 s : **{p['win30s_avg_hr']:.1f} bpm** | **{p['win30s_avg_spo2']:.1f} %**\n\n"
+                        f"Pas : **{p['steps']:,}** | Activité : **{p['activity']}**".replace(",", " ")
+                    )
+                    if p.get("alert"):
+                        st.caption(f"Raison : {p.get('alert_reason', '')}")
+
+    # Bandeau d'alertes actives (jamais basé sur la couleur seule)
+    if alerts:
+        st.error(
+            "\n".join(
+                f"- **{a['participant_label']}** (`{a['event_timestamp'][11:19]}` UTC) : "
+                f"{a['reason']} — FC actuelle {a['heart_rate_bpm']:.0f} bpm, SpO2 {a['spo2_pct']:.1f} %"
+                for a in alerts
+            ),
+            title=f"{len(alerts)} alerte(s) de seuil détectée(s) — simulation pédagogique",
+        )
+    else:
+        st.success(
+            "Aucun dépassement de seuil sur la fenêtre courante (simulation synthétique).",
+            title="Statut global : Normal",
+        )
+
+    # Courbe cardiaque en direct
+    hist_df = _load_csv(str(WEARABLE_HISTORY_CSV))
+    if hist_df is not None and not hist_df.empty:
+        hist_df["heure_utc"] = hist_df["event_timestamp"].astype(str).str.slice(11, 19)
+        fig_hr = px.line(
+            hist_df,
+            x="event_timestamp",
+            y="heart_rate_bpm",
+            color="participant_id",
+            markers=True,
+            color_discrete_sequence=COLOR_SEQ,
+            title="Courbe de fréquence cardiaque synthétique (temps réel)",
+            labels={
+                "event_timestamp": "Heure (UTC)",
+                "heart_rate_bpm": "Fréquence cardiaque (bpm)",
+                "participant_id": "Participant (fictif)",
+            },
+        )
+        fig_hr.add_hline(
+            y=float(thr["hr_high_bpm"]),
+            line_dash="dash",
+            line_color=DANGER,
+            annotation_text=f"Seuil haut ({thr['hr_high_bpm']:.0f} bpm)",
+        )
+        fig_hr.add_hline(
+            y=float(thr["hr_low_bpm"]),
+            line_dash="dash",
+            line_color=WARN,
+            annotation_text=f"Seuil bas ({thr['hr_low_bpm']:.0f} bpm)",
+        )
+        fig_hr.update_layout(height=390, margin=dict(l=15, r=15, t=50, b=20))
+        st.plotly_chart(
+            fig_hr,
+            width="stretch",
+            key="wearable_hr_live_chart",
+            alt="Évolution récente de la fréquence cardiaque synthétique par participant avec seuils haut et bas",
+        )
+
+    # Tableau des moyennes sur fenêtres de 30 s
+    win_df = _load_csv(str(WEARABLE_WINDOWS_CSV))
+    if win_df is not None and not win_df.empty:
+        st.subheader("Moyennes Spark Structured Streaming (fenêtres de 30 s)")
+        display_df = win_df.head(20).copy()
+        display_df["window_start"] = display_df["window_start"].astype(str).str.slice(11, 19)
+        display_df["window_end"] = display_df["window_end"].astype(str).str.slice(11, 19)
+        display_df["statut"] = display_df["alert"].apply(lambda v: "ALERTE" if bool(v) else "Normal")
+        st.dataframe(
+            display_df[
+                [
+                    "window_start",
+                    "window_end",
+                    "participant_id",
+                    "event_count",
+                    "avg_heart_rate_bpm",
+                    "avg_spo2_pct",
+                    "max_steps",
+                    "last_activity",
+                    "statut",
+                    "alert_reason",
+                ]
+            ],
+            width="stretch",
+            hide_index=True,
+            key="wearable_windows_table",
+            alt="Moyennes par participant et par fenêtre de 30 secondes avec statut d'alerte",
+        )
+
+
+def _render_wearable_tab() -> None:
+    st.warning(
+        DISCLAIMER_WEARABLE,
+        title="DONNÉES SYNTHÉTIQUES — PAS UN DIAGNOSTIC MÉDICAL",
+    )
+    st.caption(
+        "Cet onglet se rafraîchit automatiquement toutes les **2 secondes** via `@st.fragment(run_every='2s')` "
+        "sans recharger les autres onglets (ML, Clustering, GraphX)."
+    )
+    _render_wearable_live_fragment()
+
+
+# ---------------------------------------------------------------------------
 # Point d'entrée principal appelé par dashboard/app.py
 # ---------------------------------------------------------------------------
 def render_nawal_section() -> None:
-    """Affiche l'espace avancé complet de Nawal avec 5 onglets Streamlit."""
+    """Affiche l'espace avancé complet de Nawal avec 6 onglets Streamlit."""
     st.header("Machine Learning, Clustering, GraphX & Structured Streaming — Espace Nawal")
 
     brfss_available = is_brfss_parquet_available(BRFSS_CLEAN_PARQUET)
@@ -768,13 +943,14 @@ def render_nawal_section() -> None:
             "explicitement distingué des résultats finaux BRFSS."
         )
 
-    tab_ml, tab_cmp, tab_km, tab_gx, tab_stream = st.tabs(
+    tab_ml, tab_cmp, tab_km, tab_gx, tab_stream, tab_wearable = st.tabs(
         [
             "Machine Learning",
             "Comparaison des modèles",
             "Clustering K-Means",
             "Analyse GraphX",
             "Structured Streaming",
+            "Montre en direct",
         ]
     )
 
@@ -792,3 +968,6 @@ def render_nawal_section() -> None:
 
     with tab_stream:
         _render_streaming_tab()
+
+    with tab_wearable:
+        _render_wearable_tab()

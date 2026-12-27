@@ -1,5 +1,5 @@
 code_tabac,statut_tabac,effectif,pct_bpco,pct_cardiovasculaire,pct_diabete,pct_depression,nb_maladies_moy
-1,Fumeur quotidien,1751,21.85,12.3,14.56,32.95,1.66
-2,Fumeur occasionnel,863,15.48,9.23,12.57,31.46,1.42
-3,Ancien fumeur,6744,10.94,11.53,17.15,24.09,1.61
-4,Non-fumeur,15977,2.79,5.3,11.97,18.45,1.06
+1,Fumeur quotidien,31770,23.17,11.8,15.24,33.17,1.7
+2,Fumeur occasionnel,13376,15.95,9.87,12.67,30.25,1.45
+3,Ancien fumeur,113134,12.51,12.98,17.97,23.02,1.67
+4,Non-fumeur,251981,3.21,6.03,12.72,17.65,1.09

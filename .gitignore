@@ -1,4 +1,4 @@
-﻿.venv/
+.venv/
 __pycache__/
 .pytest_cache/
 *.pyc
@@ -11,5 +11,10 @@ __pycache__/
 # BRFSS raw dataset
 data/raw/LLCP2023.XPT
 
-# Spark temporary checksum files
+# Spark temporary, streaming & build artifacts
 *.crc
+*.tmp
+*.part
+target/
+src/nawal_graphx/target/
+data/nawal_streaming/

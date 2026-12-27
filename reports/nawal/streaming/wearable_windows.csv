@@ -1,0 +1,13 @@
+window_start,window_end,participant_id,participant_label,event_count,avg_heart_rate_bpm,max_heart_rate_bpm,avg_spo2_pct,min_spo2_pct,max_steps,last_activity,alert,alert_reason
+2026-12-27T00:22:40,2026-12-27T00:23:10,SIM-P01,Participant 1 (fictif),18,82.8,139.2,98.1,97.5,450,repos,False,Normal
+2026-12-27T00:22:40,2026-12-27T00:23:10,SIM-P02,Participant 2 (fictif),18,98.3,117.8,97.7,97.1,2019,marche,False,Normal
+2026-12-27T00:22:40,2026-12-27T00:23:10,SIM-P03,Participant 3 (fictif),18,155.6,163.9,97.1,96.4,1775,course,True,Moy. FC élevée (155.6 > 120 bpm)
+2026-12-27T00:22:40,2026-12-27T00:23:10,SIM-P04,Participant 4 (fictif),18,103.3,152.2,96.4,89.7,1260,marche,False,Normal
+2026-12-27T00:22:30,2026-12-27T00:23:00,SIM-P01,Participant 1 (fictif),18,82.8,139.2,98.1,97.5,450,repos,False,Normal
+2026-12-27T00:22:30,2026-12-27T00:23:00,SIM-P02,Participant 2 (fictif),18,98.3,117.8,97.7,97.1,2019,marche,False,Normal
+2026-12-27T00:22:30,2026-12-27T00:23:00,SIM-P03,Participant 3 (fictif),18,155.6,163.9,97.1,96.4,1775,course,True,Moy. FC élevée (155.6 > 120 bpm)
+2026-12-27T00:22:30,2026-12-27T00:23:00,SIM-P04,Participant 4 (fictif),18,103.3,152.2,96.4,89.7,1260,marche,False,Normal
+2026-12-27T00:22:20,2026-12-27T00:22:50,SIM-P01,Participant 1 (fictif),18,82.8,139.2,98.1,97.5,450,repos,False,Normal
+2026-12-27T00:22:20,2026-12-27T00:22:50,SIM-P02,Participant 2 (fictif),18,98.3,117.8,97.7,97.1,2019,marche,False,Normal
+2026-12-27T00:22:20,2026-12-27T00:22:50,SIM-P03,Participant 3 (fictif),18,155.6,163.9,97.1,96.4,1775,course,True,Moy. FC élevée (155.6 > 120 bpm)
+2026-12-27T00:22:20,2026-12-27T00:22:50,SIM-P04,Participant 4 (fictif),18,103.3,152.2,96.4,89.7,1260,marche,False,Normal

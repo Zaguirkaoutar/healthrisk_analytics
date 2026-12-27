@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-26T21:21:34.364454Z",
-  "duration_seconds": 26.931,
+  "generated_at_utc": "2026-12-26T23:15:29.533406200Z",
+  "duration_seconds": 43.028,
   "engine": "Apache Spark GraphX (Scala 2.12 / Spark 3.5)",
   "is_synthetic": false,
-  "data_source_label": "BRFSS 2023",
+  "data_source_label": "CDC BRFSS 2023 complet (433 323 lignes, 52 Etats)",
   "min_weight_threshold": 1.050,
   "metrics": {
     "num_vertices": 17,
-    "num_edges": 105,
-    "density": 0.7721,
-    "avg_degree": 12.353,
+    "num_edges": 102,
+    "density": 0.7500,
+    "avg_degree": 12.000,
     "isolated_vertices": 0,
     "num_connected_components": 1,
     "num_communities_lpa": 1
   },
   "connected_components": [{"component_id": 1, "size": 17}],
   "communities_lpa": [{"community_id": 8, "size": 17}],
-  "top_nodes": [{"vertex_id": 2, "label": "Infarctus du myocarde", "degree": 14, "weighted_degree": 38,1155, "pagerank": 0,4169, "community": 8, "triangles": 85}, {"vertex_id": 3, "label": "Maladie coronarienne", "degree": 14, "weighted_degree": 37,8833, "pagerank": 0,4442, "community": 8, "triangles": 85}, {"vertex_id": 4, "label": "AVC", "degree": 14, "weighted_degree": 32,2725, "pagerank": 0,4756, "community": 8, "triangles": 85}, {"vertex_id": 11, "label": "Maladie rénale", "degree": 14, "weighted_degree": 30,3861, "pagerank": 0,9886, "community": 8, "triangles": 85}, {"vertex_id": 8, "label": "BPCO / Bronchite chronique", "degree": 15, "weighted_degree": 30,2206, "pagerank": 0,7110, "community": 8, "triangles": 88}],
+  "top_nodes": [{"vertex_id": 3, "label": "Maladie coronarienne", "degree": 14, "weighted_degree": 36.4269, "pagerank": 0.4433, "community": 8, "triangles": 85}, {"vertex_id": 2, "label": "Infarctus du myocarde", "degree": 14, "weighted_degree": 35.6868, "pagerank": 0.4161, "community": 8, "triangles": 85}, {"vertex_id": 4, "label": "AVC", "degree": 14, "weighted_degree": 30.7002, "pagerank": 0.4746, "community": 8, "triangles": 85}, {"vertex_id": 11, "label": "Maladie rénale", "degree": 14, "weighted_degree": 30.5628, "pagerank": 1.0158, "community": 8, "triangles": 85}, {"vertex_id": 8, "label": "BPCO / Bronchite chronique", "degree": 14, "weighted_degree": 28.8929, "pagerank": 0.7214, "community": 8, "triangles": 85}],
   "limits": "Le graphe décrit des co-occurrences statistiques (Lift / Jaccard) et non une causalité médicale. Label Propagation peut varier selon la densité du graphe."
 }

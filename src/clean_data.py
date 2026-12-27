@@ -110,14 +110,23 @@ def clean_brfss_dataframe(raw_df: DataFrame) -> tuple[DataFrame, dict]:
             }
         )
 
-    # 1. Déduplication éventuelle sur SEQNO
+    # 1. Déduplication éventuelle sur la clé composite (_STATE, SEQNO)
+    #    Note CDC BRFSS 2023 : SEQNO repart à 1 dans chaque État (_STATE),
+    #    il n'est donc pas unique globalement.
     duplicates_removed = 0
     if "SEQNO" in df.columns:
-        distinct_count = df.select("SEQNO").distinct().count()
+        dedup_keys = ["_STATE", "SEQNO"] if "_STATE" in df.columns else ["SEQNO"]
+        distinct_count = df.select(*dedup_keys).distinct().count()
         duplicates_removed = rows_before - distinct_count
         if duplicates_removed > 0:
-            df = df.dropDuplicates(["SEQNO"])
-        record_rule("SEQNO", "deduplication", "Suppression des doublons éventuels sur SEQNO", duplicates_removed)
+            df = df.dropDuplicates(dedup_keys)
+        key_label = "(" + ", ".join(dedup_keys) + ")"
+        record_rule(
+            key_label,
+            "deduplication",
+            f"Suppression des doublons éventuels sur {key_label}",
+            duplicates_removed,
+        )
 
     # Normalisation NaN -> NULL sur toutes les colonnes numériques
     for c_name, c_type in df.dtypes:
