@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-26T22:31:07.375063200Z",
-  "duration_seconds": 30.822,
+  "generated_at_utc": "2026-12-26T23:15:29.533406200Z",
+  "duration_seconds": 43.028,
   "engine": "Apache Spark GraphX (Scala 2.12 / Spark 3.5)",
   "is_synthetic": false,
   "data_source_label": "CDC BRFSS 2023 complet (433 323 lignes, 52 Etats)",

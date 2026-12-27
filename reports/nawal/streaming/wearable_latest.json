@@ -1,0 +1,99 @@
+{
+  "updated_at_utc": "2026-12-26T23:23:13.230150+00:00",
+  "batch_id": 1,
+  "engine": "Apache Spark Structured Streaming (local[2], driver=1g, sans Kafka)",
+  "is_synthetic": true,
+  "disclaimer": "DONNÉES 100 % SYNTHÉTIQUES (SIMULATION MONTRE CONNECTÉE) : les fréquences cardiaques, taux de SpO2, pas et activités sont générés artificiellement pour des participants fictifs. Les alertes de seuil sont purement pédagogiques et NE constituent PAS un diagnostic médical.",
+  "window_duration": "30 seconds",
+  "slide_duration": "10 seconds",
+  "thresholds": {
+    "hr_high_bpm": 120.0,
+    "hr_low_bpm": 50.0,
+    "spo2_low_pct": 94.0
+  },
+  "stats": {
+    "num_files_seen": 18,
+    "approx_total_events": 72,
+    "history_points_count": 72,
+    "active_participants": 4,
+    "active_windows": 12,
+    "active_alerts": 1
+  },
+  "participants": [
+    {
+      "participant_id": "SIM-P01",
+      "participant_label": "Participant 1 (fictif)",
+      "event_timestamp": "2026-12-26T23:22:48.610Z",
+      "heart_rate_bpm": 69.9,
+      "spo2_pct": 98.8,
+      "steps": 450,
+      "activity": "repos",
+      "win30s_avg_hr": 82.8,
+      "win30s_avg_spo2": 98.1,
+      "win30s_event_count": 18,
+      "status": "Normal",
+      "alert": false,
+      "alert_reason": "Normal"
+    },
+    {
+      "participant_id": "SIM-P02",
+      "participant_label": "Participant 2 (fictif)",
+      "event_timestamp": "2026-12-26T23:22:48.610Z",
+      "heart_rate_bpm": 115.4,
+      "spo2_pct": 97.9,
+      "steps": 2019,
+      "activity": "marche",
+      "win30s_avg_hr": 98.3,
+      "win30s_avg_spo2": 97.7,
+      "win30s_event_count": 18,
+      "status": "Normal",
+      "alert": false,
+      "alert_reason": "Normal"
+    },
+    {
+      "participant_id": "SIM-P03",
+      "participant_label": "Participant 3 (fictif)",
+      "event_timestamp": "2026-12-26T23:22:48.610Z",
+      "heart_rate_bpm": 150.0,
+      "spo2_pct": 96.9,
+      "steps": 1775,
+      "activity": "course",
+      "win30s_avg_hr": 155.6,
+      "win30s_avg_spo2": 97.1,
+      "win30s_event_count": 18,
+      "status": "ALERTE",
+      "alert": true,
+      "alert_reason": "Moy. FC élevée (155.6 > 120 bpm)"
+    },
+    {
+      "participant_id": "SIM-P04",
+      "participant_label": "Participant 4 (fictif)",
+      "event_timestamp": "2026-12-26T23:22:48.610Z",
+      "heart_rate_bpm": 96.2,
+      "spo2_pct": 98.4,
+      "steps": 1260,
+      "activity": "marche",
+      "win30s_avg_hr": 103.3,
+      "win30s_avg_spo2": 96.4,
+      "win30s_event_count": 18,
+      "status": "Normal",
+      "alert": false,
+      "alert_reason": "Normal"
+    }
+  ],
+  "alerts": [
+    {
+      "event_timestamp": "2026-12-26T23:22:48.610Z",
+      "participant_id": "SIM-P03",
+      "participant_label": "Participant 3 (fictif)",
+      "status": "ALERTE",
+      "reason": "Moy. FC élevée (155.6 > 120 bpm)",
+      "heart_rate_bpm": 150.0,
+      "spo2_pct": 96.9,
+      "win30s_avg_hr": 155.6,
+      "win30s_avg_spo2": 97.1
+    }
+  ],
+  "windows_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\nawal\\streaming\\wearable_windows.csv",
+  "history_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\nawal\\streaming\\wearable_history.csv"
+}
