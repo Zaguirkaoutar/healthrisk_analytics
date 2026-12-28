@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Tests unitaires de la logique de nettoyage, RDD et Spark SQL de Kawtar.
+Tests unitaires de la logique de nettoyage, RDD et Spark SQL de Kaoutar.
 Utilise un mini jeu de test synthétique EN MÉMOIRE uniquement (strictement
 réservé aux tests automatisés pytest, jamais sauvegardé comme donnée réelle).
 
@@ -9,7 +9,7 @@ Exécution :
 """
 
 import pytest
-import src.nawal_config  # noqa: F401 — active le shim distutils (Python 3.12 + PySpark 3.5)
+import src.advanced_config  # noqa: F401 — active le shim distutils (Python 3.12 + PySpark 3.5)
 from pyspark.sql import SparkSession
 
 from src.clean_data import clean_brfss_dataframe

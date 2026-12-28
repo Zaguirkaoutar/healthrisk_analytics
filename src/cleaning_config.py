@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Configuration centralisée du projet HealthRisk Analytics (Partie Kawtar).
+Configuration centralisée du projet HealthRisk Analytics (Partie Kaoutar).
 Référence officielle : CDC BRFSS 2023 (LLCP2023.XPT)
 https://www.cdc.gov/brfss/annual_data/annual_2023.html
 """
@@ -320,7 +320,7 @@ FIPS_STATE_NAMES = {
 # ---------------------------------------------------------------------------
 # Paramètres Spark locaux
 # ---------------------------------------------------------------------------
-SPARK_APP_NAME = "HealthRiskAnalytics_Kawtar"
+SPARK_APP_NAME = "HealthRiskAnalytics_Kaoutar"
 SPARK_MASTER = "local[2]"
 SPARK_DRIVER_MEMORY = "2g"
 SPARK_SHUFFLE_PARTITIONS = "8"

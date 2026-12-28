@@ -1,7 +1,7 @@
 
 # -*- coding: utf-8 -*-
 """
-Étape 4 (Kawtar) : Analyses statistiques descriptives, requêtes Spark SQL
+Étape 4 (Kaoutar) : Analyses statistiques descriptives, requêtes Spark SQL
 et analyse exploratoire (EDA).
 
 Exporte les tables agrégées en CSV sous reports/eda/

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Étape 1 (suite — Kawtar) : Inspection distribuée du jeu de données brut
+Étape 1 (suite — Kaoutar) : Inspection distribuée du jeu de données brut
 BRFSS 2023 avec Apache Spark / PySpark.
 
 Vérifie :

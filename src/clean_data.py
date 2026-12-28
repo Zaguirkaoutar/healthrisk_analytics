@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Étape 2 & 3 (Kawtar) : Nettoyage, prétraitement, traçabilité des règles
+Étape 2 & 3 (Kaoutar) : Nettoyage, prétraitement, traçabilité des règles
 et sauvegarde optimisée en Parquet local (prêt pour EDA et handoff ML Nawal).
 
 Règles conformes au codebook officiel CDC BRFSS 2023 :

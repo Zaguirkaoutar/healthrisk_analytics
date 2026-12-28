@@ -1,11 +1,14 @@
-# HealthRisk Analytics — Partie KAWTAR (Données & Traitement Big Data)
+# HealthRisk Analytics — Plateforme Big Data (Kaoutar, Nawal & Hajar)
 
 Plateforme Big Data d'analyse des facteurs associés aux maladies chroniques basée sur **Apache Spark / PySpark** et le jeu de données public **CDC BRFSS 2023** (`LLCP2023.XPT`).
 
 - **Établissement** : École Marocaine des Sciences de l'Ingénieur (EMSI) — 2026/2027
 - **Module** : Processus décisionnel Big Data
 - **Encadrante** : Pr. BENHADDI Meriem
-- **Binôme** : **Kawtar** (Données & traitement Big Data) & **Nawal** (MLlib, GraphX, Streaming)
+- **Équipe (trinôme)** :
+  - **Kaoutar** : Ingestion, nettoyage traçable, Parquet Snappy, Spark RDD, Spark SQL / EDA & Dashboard (sections 1 à 5)
+  - **Nawal** : Machine Learning Spark MLlib (*Logistic Regression*, *Random Forest*) & Clustering *K-Means* (onglets ML, Comparaison, K-Means)
+  - **Hajar** : Analyse de graphes *GraphX (Scala)* & *Structured Streaming* (onglets GraphX, Streaming, Montre en direct)
 
 > **Précaution méthodologique** : BRFSS 2023 est une enquête de santé déclarative. Les résultats décrivent uniquement des **associations statistiques** et ne constituent ni des liens de causalité ni des diagnostics médicaux.
 
@@ -26,15 +29,23 @@ healthrisk_analytics/
 │   ├── clean_data.py            # Nettoyage, règles CDC, variables dérivées, audit + Parquet
 │   ├── rdd_analysis.py          # Traitements Spark RDD (map, flatMap, reduceByKey, join...)
 │   └── sql_eda_analysis.py      # 12 requêtes Spark SQL, corrélations & exports EDA CSV
+│   ├── advanced_config.py          # Config commune ML/GraphX/Streaming & env Spark Windows
+│   ├── advanced_data.py            # Chargeur BRFSS / synthétique provisoire
+│   ├── ml_classification.py              # Nawal : Classification Spark MLlib (LR & RF)
+│   ├── clustering_kmeans.py      # Nawal : Clustering K-Means + Silhouette + PCA 2D
+│   ├── graphx_export.py   # Hajar : Export sommets/arêtes pour Scala GraphX
+│   ├── graphx/            # Hajar : Module Scala Apache Spark GraphX
+│   ├── streaming_pipeline.py       # Hajar : Structured Streaming (batch + wearable)
+│   └── wearable_simulator.py # Hajar : Simulateur montre connectée (synthétique)
 ├── dashboard/
-│   ├── app.py                   # Tableau de bord Streamlit / Plotly (partie statistique)
-│   └── nawal_section.py         # Espace modulaire prêt pour les résultats de Nawal
+│   ├── app.py                   # Tableau de bord Streamlit / Plotly (sections 1 à 5 : Kaoutar)
+│   └── advanced_section.py         # Section 6 avancée (Nawal : ML/K-Means ; Hajar : GraphX/Streaming)
 ├── tests/
 │   └── test_cleaning.py         # Tests unitaires pytest (nettoyage, RDD, SQL)
 ├── docs/
 │   ├── regles_nettoyage.md      # Trace documentaire des règles CDC BRFSS 2023
-│   ├── handoff_nawal.md         # Contrat d'interface vers MLlib / GraphX / Streaming
-│   └── partie_rapport_kaoutar.md# Base rédigée pour la partie technique du rapport final
+│   ├── handoff_pipeline.md         # Contrat d'interface vers MLlib / GraphX / Streaming
+│   └── guide_ml_graphx_streaming.md# Guide technique MLlib / GraphX / Streaming
 ├── data/                        # raw/ -> intermediate/ -> processed/brfss2023_clean.parquet
 └── reports/                     # Rapports JSON/MD + tables agrégées reports/eda/*.csv
 ```
@@ -68,7 +79,7 @@ PySpark 3.5 nécessite **Python 3.10 ou 3.11** et **Java JDK 17** (Eclipse Temur
 
 ---
 
-## Exécution du pipeline complet de Kawtar
+## Exécution du pipeline complet de Kaoutar
 
 ```powershell
 # Télécharge LLCP2023XPT.zip + codebook officiel CDC et exécute toutes les étapes :
@@ -101,7 +112,7 @@ Le tableau de bord comprend :
 3. **Spark RDD & SQL** (co-occurrences, benchmark `reduceByKey` vs `groupByKey`, 12 requêtes SQL affichables)
 4. **Profils Démographiques (EDA)** (âge, sexe, éducation, revenu)
 5. **Mode de vie & Corrélations** (tabac, activité physique, alcool/binge drinking, IMC, score cumulé, heatmap Pearson)
-6. **Espace Nawal** (prêt pour MLlib, GraphX et Structured Streaming)
+6. **MLlib, GraphX & Streaming** (Nawal : ML, Comparaison, K-Means ; Hajar : GraphX, Streaming, Montre en direct)
 
 ---
 

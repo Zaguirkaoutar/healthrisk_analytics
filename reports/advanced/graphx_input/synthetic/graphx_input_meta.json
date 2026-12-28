@@ -1,0 +1,1088 @@
+{
+  "generated_at_utc": "2026-12-24T14:10:05.404867+00:00",
+  "duration_seconds": 90.22,
+  "source_tag": "synthetic",
+  "is_synthetic": true,
+  "data_source_label": "Jeu synthétique provisoire de démonstration (3000 lignes)",
+  "disclaimers": [
+    "DONNÉES SYNTHÉTIQUES DE DÉMONSTRATION : ces résultats ont été calculés sur un jeu de données synthétique provisoire (utilisé uniquement pour développer et tester les algorithmes avant la livraison du fichier Parquet BRFSS 2023 de Kaoutar). Ils ne représentent PAS des résultats réels de l'enquête CDC BRFSS.",
+    "Données d'enquête déclarative (CDC BRFSS 2023) : les résultats décrivent des associations statistiques expérimentales. Ils ne prouvent aucune causalité et ne constituent ni un diagnostic médical ni une recommandation clinique."
+  ],
+  "total_rows": 3000,
+  "num_vertices": 17,
+  "num_edges": 93,
+  "min_cooccurrence": 15,
+  "min_lift": 1.05,
+  "vertices_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\advanced\\graphx_input\\synthetic\\vertices.csv",
+  "edges_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\advanced\\graphx_input\\synthetic\\edges.csv",
+  "vertices_preview": [
+    {
+      "vertex_id": 1,
+      "code": "DIABETES_BIN",
+      "label": "Diabète",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 20.97,
+      "count": 629
+    },
+    {
+      "vertex_id": 2,
+      "code": "CVDINFR4",
+      "label": "Infarctus du myocarde",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 6.73,
+      "count": 202
+    },
+    {
+      "vertex_id": 3,
+      "code": "CVDCRHD4",
+      "label": "Maladie coronarienne",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 8.67,
+      "count": 260
+    },
+    {
+      "vertex_id": 4,
+      "code": "CVDSTRK3",
+      "label": "AVC",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 4.1,
+      "count": 123
+    },
+    {
+      "vertex_id": 5,
+      "code": "ASTHMA3",
+      "label": "Asthme",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 12.5,
+      "count": 375
+    },
+    {
+      "vertex_id": 6,
+      "code": "CHCSCNC1",
+      "label": "Cancer de la peau",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 8.33,
+      "count": 250
+    },
+    {
+      "vertex_id": 7,
+      "code": "CHCOCNC1",
+      "label": "Autre cancer",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 6.47,
+      "count": 194
+    },
+    {
+      "vertex_id": 8,
+      "code": "CHCCOPD3",
+      "label": "BPCO / Bronchite chronique",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 5.87,
+      "count": 176
+    },
+    {
+      "vertex_id": 9,
+      "code": "HAVARTH4",
+      "label": "Arthrite",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 28.77,
+      "count": 863
+    },
+    {
+      "vertex_id": 10,
+      "code": "ADDEPEV3",
+      "label": "Trouble dépressif",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 18.7,
+      "count": 561
+    },
+    {
+      "vertex_id": 11,
+      "code": "CHCKDNY2",
+      "label": "Maladie rénale",
+      "node_type": "maladie_chronique",
+      "prevalence_pct": 5.07,
+      "count": 152
+    },
+    {
+      "vertex_id": 12,
+      "code": "_RFHYPE6",
+      "label": "Hypertension déclarée",
+      "node_type": "facteur_risque",
+      "prevalence_pct": 29.6,
+      "count": 888
+    },
+    {
+      "vertex_id": 13,
+      "code": "_RFCHOL3",
+      "label": "Cholestérol élevé déclaré",
+      "node_type": "facteur_risque",
+      "prevalence_pct": 30.83,
+      "count": 925
+    },
+    {
+      "vertex_id": 14,
+      "code": "_TOTINDA",
+      "label": "Sédentarité (aucun exercice 30j)",
+      "node_type": "facteur_risque",
+      "prevalence_pct": 32.33,
+      "count": 970
+    },
+    {
+      "vertex_id": 15,
+      "code": "_BMI5CAT",
+      "label": "Obésité (IMC ≥ 30)",
+      "node_type": "facteur_risque",
+      "prevalence_pct": 28.97,
+      "count": 869
+    },
+    {
+      "vertex_id": 16,
+      "code": "_RFDRHV8",
+      "label": "Alcool excessif",
+      "node_type": "facteur_risque",
+      "prevalence_pct": 2.6,
+      "count": 78
+    },
+    {
+      "vertex_id": 17,
+      "code": "_RFBING6",
+      "label": "Binge drinking",
+      "node_type": "facteur_risque",
+      "prevalence_pct": 14.37,
+      "count": 431
+    }
+  ],
+  "edges_preview": [
+    {
+      "src_id": 16,
+      "dst_id": 17,
+      "src_label": "Alcool excessif",
+      "dst_label": "Binge drinking",
+      "weight": 6.6928,
+      "cooccurrence_count": 75,
+      "lift": 6.6928,
+      "jaccard": 0.1728
+    },
+    {
+      "src_id": 2,
+      "dst_id": 4,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "AVC",
+      "weight": 3.2601,
+      "cooccurrence_count": 27,
+      "lift": 3.2601,
+      "jaccard": 0.0906
+    },
+    {
+      "src_id": 1,
+      "dst_id": 11,
+      "src_label": "Diabète",
+      "dst_label": "Maladie rénale",
+      "weight": 2.824,
+      "cooccurrence_count": 90,
+      "lift": 2.824,
+      "jaccard": 0.1302
+    },
+    {
+      "src_id": 1,
+      "dst_id": 3,
+      "src_label": "Diabète",
+      "dst_label": "Maladie coronarienne",
+      "weight": 2.7883,
+      "cooccurrence_count": 152,
+      "lift": 2.7883,
+      "jaccard": 0.2062
+    },
+    {
+      "src_id": 3,
+      "dst_id": 4,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "AVC",
+      "weight": 2.7205,
+      "cooccurrence_count": 29,
+      "lift": 2.7205,
+      "jaccard": 0.0819
+    },
+    {
+      "src_id": 1,
+      "dst_id": 2,
+      "src_label": "Diabète",
+      "dst_label": "Infarctus du myocarde",
+      "weight": 2.6209,
+      "cooccurrence_count": 111,
+      "lift": 2.6209,
+      "jaccard": 0.1542
+    },
+    {
+      "src_id": 2,
+      "dst_id": 3,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Maladie coronarienne",
+      "weight": 2.5704,
+      "cooccurrence_count": 45,
+      "lift": 2.5704,
+      "jaccard": 0.1079
+    },
+    {
+      "src_id": 2,
+      "dst_id": 11,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Maladie rénale",
+      "weight": 2.5404,
+      "cooccurrence_count": 26,
+      "lift": 2.5404,
+      "jaccard": 0.0793
+    },
+    {
+      "src_id": 2,
+      "dst_id": 12,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Hypertension déclarée",
+      "weight": 2.3247,
+      "cooccurrence_count": 139,
+      "lift": 2.3247,
+      "jaccard": 0.1462
+    },
+    {
+      "src_id": 1,
+      "dst_id": 12,
+      "src_label": "Diabète",
+      "dst_label": "Hypertension déclarée",
+      "weight": 2.2934,
+      "cooccurrence_count": 427,
+      "lift": 2.2934,
+      "jaccard": 0.3917
+    },
+    {
+      "src_id": 11,
+      "dst_id": 12,
+      "src_label": "Maladie rénale",
+      "dst_label": "Hypertension déclarée",
+      "weight": 2.2671,
+      "cooccurrence_count": 102,
+      "lift": 2.2671,
+      "jaccard": 0.1087
+    },
+    {
+      "src_id": 4,
+      "dst_id": 12,
+      "src_label": "AVC",
+      "dst_label": "Hypertension déclarée",
+      "weight": 2.2248,
+      "cooccurrence_count": 81,
+      "lift": 2.2248,
+      "jaccard": 0.0871
+    },
+    {
+      "src_id": 1,
+      "dst_id": 4,
+      "src_label": "Diabète",
+      "dst_label": "AVC",
+      "weight": 2.2102,
+      "cooccurrence_count": 57,
+      "lift": 2.2102,
+      "jaccard": 0.082
+    },
+    {
+      "src_id": 3,
+      "dst_id": 7,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Autre cancer",
+      "weight": 2.2006,
+      "cooccurrence_count": 37,
+      "lift": 2.2006,
+      "jaccard": 0.0887
+    },
+    {
+      "src_id": 1,
+      "dst_id": 15,
+      "src_label": "Diabète",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 2.157,
+      "cooccurrence_count": 393,
+      "lift": 2.157,
+      "jaccard": 0.3557
+    },
+    {
+      "src_id": 4,
+      "dst_id": 7,
+      "src_label": "AVC",
+      "dst_label": "Autre cancer",
+      "weight": 2.1373,
+      "cooccurrence_count": 17,
+      "lift": 2.1373,
+      "jaccard": 0.0567
+    },
+    {
+      "src_id": 3,
+      "dst_id": 6,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Cancer de la peau",
+      "weight": 2.1231,
+      "cooccurrence_count": 46,
+      "lift": 2.1231,
+      "jaccard": 0.0991
+    },
+    {
+      "src_id": 3,
+      "dst_id": 12,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Hypertension déclarée",
+      "weight": 2.079,
+      "cooccurrence_count": 160,
+      "lift": 2.079,
+      "jaccard": 0.1619
+    },
+    {
+      "src_id": 3,
+      "dst_id": 11,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Maladie rénale",
+      "weight": 2.0496,
+      "cooccurrence_count": 27,
+      "lift": 2.0496,
+      "jaccard": 0.0701
+    },
+    {
+      "src_id": 6,
+      "dst_id": 7,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Autre cancer",
+      "weight": 1.9175,
+      "cooccurrence_count": 31,
+      "lift": 1.9175,
+      "jaccard": 0.0751
+    },
+    {
+      "src_id": 4,
+      "dst_id": 15,
+      "src_label": "AVC",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.9086,
+      "cooccurrence_count": 68,
+      "lift": 1.9086,
+      "jaccard": 0.0736
+    },
+    {
+      "src_id": 3,
+      "dst_id": 13,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.9085,
+      "cooccurrence_count": 153,
+      "lift": 1.9085,
+      "jaccard": 0.1483
+    },
+    {
+      "src_id": 8,
+      "dst_id": 11,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Maladie rénale",
+      "weight": 1.9064,
+      "cooccurrence_count": 17,
+      "lift": 1.9064,
+      "jaccard": 0.0547
+    },
+    {
+      "src_id": 2,
+      "dst_id": 15,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.8799,
+      "cooccurrence_count": 110,
+      "lift": 1.8799,
+      "jaccard": 0.1145
+    },
+    {
+      "src_id": 1,
+      "dst_id": 13,
+      "src_label": "Diabète",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.8511,
+      "cooccurrence_count": 359,
+      "lift": 1.8511,
+      "jaccard": 0.3004
+    },
+    {
+      "src_id": 1,
+      "dst_id": 7,
+      "src_label": "Diabète",
+      "dst_label": "Autre cancer",
+      "weight": 1.8193,
+      "cooccurrence_count": 74,
+      "lift": 1.8193,
+      "jaccard": 0.0988
+    },
+    {
+      "src_id": 6,
+      "dst_id": 11,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Maladie rénale",
+      "weight": 1.8158,
+      "cooccurrence_count": 23,
+      "lift": 1.8158,
+      "jaccard": 0.0607
+    },
+    {
+      "src_id": 4,
+      "dst_id": 9,
+      "src_label": "AVC",
+      "dst_label": "Arthrite",
+      "weight": 1.7805,
+      "cooccurrence_count": 63,
+      "lift": 1.7805,
+      "jaccard": 0.0683
+    },
+    {
+      "src_id": 3,
+      "dst_id": 15,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.766,
+      "cooccurrence_count": 133,
+      "lift": 1.766,
+      "jaccard": 0.1335
+    },
+    {
+      "src_id": 4,
+      "dst_id": 6,
+      "src_label": "AVC",
+      "dst_label": "Cancer de la peau",
+      "weight": 1.7561,
+      "cooccurrence_count": 18,
+      "lift": 1.7561,
+      "jaccard": 0.0507
+    },
+    {
+      "src_id": 12,
+      "dst_id": 15,
+      "src_label": "Hypertension déclarée",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.7533,
+      "cooccurrence_count": 451,
+      "lift": 1.7533,
+      "jaccard": 0.3453
+    },
+    {
+      "src_id": 11,
+      "dst_id": 15,
+      "src_label": "Maladie rénale",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.7488,
+      "cooccurrence_count": 77,
+      "lift": 1.7488,
+      "jaccard": 0.0816
+    },
+    {
+      "src_id": 2,
+      "dst_id": 9,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Arthrite",
+      "weight": 1.7381,
+      "cooccurrence_count": 101,
+      "lift": 1.7381,
+      "jaccard": 0.1048
+    },
+    {
+      "src_id": 1,
+      "dst_id": 6,
+      "src_label": "Diabète",
+      "dst_label": "Cancer de la peau",
+      "weight": 1.7361,
+      "cooccurrence_count": 91,
+      "lift": 1.7361,
+      "jaccard": 0.1155
+    },
+    {
+      "src_id": 2,
+      "dst_id": 13,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.734,
+      "cooccurrence_count": 108,
+      "lift": 1.734,
+      "jaccard": 0.106
+    },
+    {
+      "src_id": 9,
+      "dst_id": 11,
+      "src_label": "Arthrite",
+      "dst_label": "Maladie rénale",
+      "weight": 1.7153,
+      "cooccurrence_count": 75,
+      "lift": 1.7153,
+      "jaccard": 0.0798
+    },
+    {
+      "src_id": 1,
+      "dst_id": 14,
+      "src_label": "Diabète",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.7013,
+      "cooccurrence_count": 346,
+      "lift": 1.7013,
+      "jaccard": 0.2761
+    },
+    {
+      "src_id": 7,
+      "dst_id": 15,
+      "src_label": "Autre cancer",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.6905,
+      "cooccurrence_count": 95,
+      "lift": 1.6905,
+      "jaccard": 0.0981
+    },
+    {
+      "src_id": 2,
+      "dst_id": 6,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Cancer de la peau",
+      "weight": 1.6634,
+      "cooccurrence_count": 28,
+      "lift": 1.6634,
+      "jaccard": 0.066
+    },
+    {
+      "src_id": 4,
+      "dst_id": 13,
+      "src_label": "AVC",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.6348,
+      "cooccurrence_count": 62,
+      "lift": 1.6348,
+      "jaccard": 0.0629
+    },
+    {
+      "src_id": 12,
+      "dst_id": 13,
+      "src_label": "Hypertension déclarée",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.6326,
+      "cooccurrence_count": 447,
+      "lift": 1.6326,
+      "jaccard": 0.3272
+    },
+    {
+      "src_id": 1,
+      "dst_id": 9,
+      "src_label": "Diabète",
+      "dst_label": "Arthrite",
+      "weight": 1.6138,
+      "cooccurrence_count": 292,
+      "lift": 1.6138,
+      "jaccard": 0.2433
+    },
+    {
+      "src_id": 2,
+      "dst_id": 8,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "BPCO / Bronchite chronique",
+      "weight": 1.6033,
+      "cooccurrence_count": 19,
+      "lift": 1.6033,
+      "jaccard": 0.0529
+    },
+    {
+      "src_id": 9,
+      "dst_id": 15,
+      "src_label": "Arthrite",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.6001,
+      "cooccurrence_count": 400,
+      "lift": 1.6001,
+      "jaccard": 0.3003
+    },
+    {
+      "src_id": 3,
+      "dst_id": 9,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Arthrite",
+      "weight": 1.5643,
+      "cooccurrence_count": 117,
+      "lift": 1.5643,
+      "jaccard": 0.1163
+    },
+    {
+      "src_id": 2,
+      "dst_id": 7,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Autre cancer",
+      "weight": 1.5311,
+      "cooccurrence_count": 20,
+      "lift": 1.5311,
+      "jaccard": 0.0532
+    },
+    {
+      "src_id": 13,
+      "dst_id": 15,
+      "src_label": "Cholestérol élevé déclaré",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.5265,
+      "cooccurrence_count": 409,
+      "lift": 1.5265,
+      "jaccard": 0.2953
+    },
+    {
+      "src_id": 7,
+      "dst_id": 13,
+      "src_label": "Autre cancer",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.5046,
+      "cooccurrence_count": 90,
+      "lift": 1.5046,
+      "jaccard": 0.0875
+    },
+    {
+      "src_id": 6,
+      "dst_id": 12,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Hypertension déclarée",
+      "weight": 1.5,
+      "cooccurrence_count": 111,
+      "lift": 1.5,
+      "jaccard": 0.1081
+    },
+    {
+      "src_id": 9,
+      "dst_id": 12,
+      "src_label": "Arthrite",
+      "dst_label": "Hypertension déclarée",
+      "weight": 1.4837,
+      "cooccurrence_count": 379,
+      "lift": 1.4837,
+      "jaccard": 0.2762
+    },
+    {
+      "src_id": 7,
+      "dst_id": 12,
+      "src_label": "Autre cancer",
+      "dst_label": "Hypertension déclarée",
+      "weight": 1.4802,
+      "cooccurrence_count": 85,
+      "lift": 1.4802,
+      "jaccard": 0.0853
+    },
+    {
+      "src_id": 6,
+      "dst_id": 9,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Arthrite",
+      "weight": 1.4739,
+      "cooccurrence_count": 106,
+      "lift": 1.4739,
+      "jaccard": 0.1053
+    },
+    {
+      "src_id": 11,
+      "dst_id": 13,
+      "src_label": "Maladie rénale",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.4723,
+      "cooccurrence_count": 69,
+      "lift": 1.4723,
+      "jaccard": 0.0685
+    },
+    {
+      "src_id": 7,
+      "dst_id": 9,
+      "src_label": "Autre cancer",
+      "dst_label": "Arthrite",
+      "weight": 1.4693,
+      "cooccurrence_count": 82,
+      "lift": 1.4693,
+      "jaccard": 0.0841
+    },
+    {
+      "src_id": 5,
+      "dst_id": 8,
+      "src_label": "Asthme",
+      "dst_label": "BPCO / Bronchite chronique",
+      "weight": 1.4545,
+      "cooccurrence_count": 32,
+      "lift": 1.4545,
+      "jaccard": 0.0617
+    },
+    {
+      "src_id": 3,
+      "dst_id": 14,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.4393,
+      "cooccurrence_count": 121,
+      "lift": 1.4393,
+      "jaccard": 0.1091
+    },
+    {
+      "src_id": 4,
+      "dst_id": 5,
+      "src_label": "AVC",
+      "dst_label": "Asthme",
+      "weight": 1.4309,
+      "cooccurrence_count": 22,
+      "lift": 1.4309,
+      "jaccard": 0.0462
+    },
+    {
+      "src_id": 6,
+      "dst_id": 15,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.4223,
+      "cooccurrence_count": 103,
+      "lift": 1.4223,
+      "jaccard": 0.1014
+    },
+    {
+      "src_id": 6,
+      "dst_id": 13,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.4141,
+      "cooccurrence_count": 109,
+      "lift": 1.4141,
+      "jaccard": 0.1023
+    },
+    {
+      "src_id": 1,
+      "dst_id": 8,
+      "src_label": "Diabète",
+      "dst_label": "BPCO / Bronchite chronique",
+      "weight": 1.4092,
+      "cooccurrence_count": 52,
+      "lift": 1.4092,
+      "jaccard": 0.0691
+    },
+    {
+      "src_id": 2,
+      "dst_id": 14,
+      "src_label": "Infarctus du myocarde",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.4086,
+      "cooccurrence_count": 92,
+      "lift": 1.4086,
+      "jaccard": 0.0852
+    },
+    {
+      "src_id": 12,
+      "dst_id": 14,
+      "src_label": "Hypertension déclarée",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.4071,
+      "cooccurrence_count": 404,
+      "lift": 1.4071,
+      "jaccard": 0.2779
+    },
+    {
+      "src_id": 3,
+      "dst_id": 8,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "BPCO / Bronchite chronique",
+      "weight": 1.3767,
+      "cooccurrence_count": 21,
+      "lift": 1.3767,
+      "jaccard": 0.0506
+    },
+    {
+      "src_id": 9,
+      "dst_id": 13,
+      "src_label": "Arthrite",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.3679,
+      "cooccurrence_count": 364,
+      "lift": 1.3679,
+      "jaccard": 0.2556
+    },
+    {
+      "src_id": 8,
+      "dst_id": 12,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Hypertension déclarée",
+      "weight": 1.3629,
+      "cooccurrence_count": 71,
+      "lift": 1.3629,
+      "jaccard": 0.0715
+    },
+    {
+      "src_id": 14,
+      "dst_id": 15,
+      "src_label": "Sédentarité (aucun exercice 30j)",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.3453,
+      "cooccurrence_count": 378,
+      "lift": 1.3453,
+      "jaccard": 0.2587
+    },
+    {
+      "src_id": 8,
+      "dst_id": 14,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.3179,
+      "cooccurrence_count": 75,
+      "lift": 1.3179,
+      "jaccard": 0.07
+    },
+    {
+      "src_id": 8,
+      "dst_id": 10,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Trouble dépressif",
+      "weight": 1.3065,
+      "cooccurrence_count": 43,
+      "lift": 1.3065,
+      "jaccard": 0.062
+    },
+    {
+      "src_id": 8,
+      "dst_id": 15,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.275,
+      "cooccurrence_count": 65,
+      "lift": 1.275,
+      "jaccard": 0.0663
+    },
+    {
+      "src_id": 11,
+      "dst_id": 14,
+      "src_label": "Maladie rénale",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.2615,
+      "cooccurrence_count": 62,
+      "lift": 1.2615,
+      "jaccard": 0.0585
+    },
+    {
+      "src_id": 13,
+      "dst_id": 14,
+      "src_label": "Cholestérol élevé déclaré",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.2605,
+      "cooccurrence_count": 377,
+      "lift": 1.2605,
+      "jaccard": 0.2484
+    },
+    {
+      "src_id": 9,
+      "dst_id": 14,
+      "src_label": "Arthrite",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.2471,
+      "cooccurrence_count": 348,
+      "lift": 1.2471,
+      "jaccard": 0.2343
+    },
+    {
+      "src_id": 10,
+      "dst_id": 14,
+      "src_label": "Trouble dépressif",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.2294,
+      "cooccurrence_count": 223,
+      "lift": 1.2294,
+      "jaccard": 0.1705
+    },
+    {
+      "src_id": 8,
+      "dst_id": 9,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Arthrite",
+      "weight": 1.2246,
+      "cooccurrence_count": 62,
+      "lift": 1.2246,
+      "jaccard": 0.0635
+    },
+    {
+      "src_id": 7,
+      "dst_id": 10,
+      "src_label": "Autre cancer",
+      "dst_label": "Trouble dépressif",
+      "weight": 1.2129,
+      "cooccurrence_count": 44,
+      "lift": 1.2129,
+      "jaccard": 0.0619
+    },
+    {
+      "src_id": 7,
+      "dst_id": 14,
+      "src_label": "Autre cancer",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.2116,
+      "cooccurrence_count": 76,
+      "lift": 1.2116,
+      "jaccard": 0.0699
+    },
+    {
+      "src_id": 5,
+      "dst_id": 15,
+      "src_label": "Asthme",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.206,
+      "cooccurrence_count": 131,
+      "lift": 1.206,
+      "jaccard": 0.1177
+    },
+    {
+      "src_id": 5,
+      "dst_id": 9,
+      "src_label": "Asthme",
+      "dst_label": "Arthrite",
+      "weight": 1.168,
+      "cooccurrence_count": 126,
+      "lift": 1.168,
+      "jaccard": 0.1133
+    },
+    {
+      "src_id": 5,
+      "dst_id": 12,
+      "src_label": "Asthme",
+      "dst_label": "Hypertension déclarée",
+      "weight": 1.1622,
+      "cooccurrence_count": 129,
+      "lift": 1.1622,
+      "jaccard": 0.1138
+    },
+    {
+      "src_id": 8,
+      "dst_id": 13,
+      "src_label": "BPCO / Bronchite chronique",
+      "dst_label": "Cholestérol élevé déclaré",
+      "weight": 1.1609,
+      "cooccurrence_count": 63,
+      "lift": 1.1609,
+      "jaccard": 0.0607
+    },
+    {
+      "src_id": 6,
+      "dst_id": 8,
+      "src_label": "Cancer de la peau",
+      "dst_label": "BPCO / Bronchite chronique",
+      "weight": 1.1591,
+      "cooccurrence_count": 17,
+      "lift": 1.1591,
+      "jaccard": 0.0416
+    },
+    {
+      "src_id": 6,
+      "dst_id": 10,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Trouble dépressif",
+      "weight": 1.1337,
+      "cooccurrence_count": 53,
+      "lift": 1.1337,
+      "jaccard": 0.0699
+    },
+    {
+      "src_id": 4,
+      "dst_id": 14,
+      "src_label": "AVC",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.1315,
+      "cooccurrence_count": 45,
+      "lift": 1.1315,
+      "jaccard": 0.0429
+    },
+    {
+      "src_id": 5,
+      "dst_id": 10,
+      "src_label": "Asthme",
+      "dst_label": "Trouble dépressif",
+      "weight": 1.1266,
+      "cooccurrence_count": 79,
+      "lift": 1.1266,
+      "jaccard": 0.0922
+    },
+    {
+      "src_id": 6,
+      "dst_id": 14,
+      "src_label": "Cancer de la peau",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.1134,
+      "cooccurrence_count": 90,
+      "lift": 1.1134,
+      "jaccard": 0.0796
+    },
+    {
+      "src_id": 5,
+      "dst_id": 11,
+      "src_label": "Asthme",
+      "dst_label": "Maladie rénale",
+      "weight": 1.1053,
+      "cooccurrence_count": 21,
+      "lift": 1.1053,
+      "jaccard": 0.0415
+    },
+    {
+      "src_id": 1,
+      "dst_id": 5,
+      "src_label": "Diabète",
+      "dst_label": "Asthme",
+      "weight": 1.0938,
+      "cooccurrence_count": 86,
+      "lift": 1.0938,
+      "jaccard": 0.0937
+    },
+    {
+      "src_id": 5,
+      "dst_id": 14,
+      "src_label": "Asthme",
+      "dst_label": "Sédentarité (aucun exercice 30j)",
+      "weight": 1.0887,
+      "cooccurrence_count": 132,
+      "lift": 1.0887,
+      "jaccard": 0.1088
+    },
+    {
+      "src_id": 5,
+      "dst_id": 6,
+      "src_label": "Asthme",
+      "dst_label": "Cancer de la peau",
+      "weight": 1.088,
+      "cooccurrence_count": 34,
+      "lift": 1.088,
+      "jaccard": 0.0575
+    },
+    {
+      "src_id": 3,
+      "dst_id": 5,
+      "src_label": "Maladie coronarienne",
+      "dst_label": "Asthme",
+      "weight": 1.0769,
+      "cooccurrence_count": 35,
+      "lift": 1.0769,
+      "jaccard": 0.0583
+    },
+    {
+      "src_id": 10,
+      "dst_id": 15,
+      "src_label": "Trouble dépressif",
+      "dst_label": "Obésité (IMC ≥ 30)",
+      "weight": 1.0769,
+      "cooccurrence_count": 175,
+      "lift": 1.0769,
+      "jaccard": 0.1394
+    },
+    {
+      "src_id": 4,
+      "dst_id": 17,
+      "src_label": "AVC",
+      "dst_label": "Binge drinking",
+      "weight": 1.0752,
+      "cooccurrence_count": 19,
+      "lift": 1.0752,
+      "jaccard": 0.0355
+    },
+    {
+      "src_id": 10,
+      "dst_id": 11,
+      "src_label": "Trouble dépressif",
+      "dst_label": "Maladie rénale",
+      "weight": 1.0554,
+      "cooccurrence_count": 30,
+      "lift": 1.0554,
+      "jaccard": 0.0439
+    }
+  ]
+}

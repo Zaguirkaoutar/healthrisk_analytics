@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-12-24T14:12:49.217554+00:00",
+  "duration_seconds": 143.11,
+  "engine": "Apache Spark Structured Streaming (JSON micro-batch local, sans Kafka)",
+  "is_synthetic": true,
+  "data_source_label": "Flux synthétique généré localement (simulation pédagogique)",
+  "disclaimer": "FLUX SYNTHÉTIQUE SIMULÉ : les événements traités par Spark Structured Streaming sont générés artificiellement en local à des fins pédagogiques. Il ne s'agit en aucun cas d'un flux médical réel ni de mesures de patients.",
+  "parameters": {
+    "num_batches": 5,
+    "events_per_batch": 40,
+    "window_duration": "30 seconds",
+    "slide_duration": "10 seconds",
+    "trigger": "availableNow=True"
+  },
+  "kpis": {
+    "total_events_processed": 200,
+    "num_micro_batches_recorded": 5,
+    "num_sliding_windows": 8,
+    "avg_bmi": 29.24,
+    "pct_smoker": 17.0,
+    "pct_sedentary": 29.5,
+    "pct_hypertension": 48.5,
+    "pct_heavy_alcohol": 6.0,
+    "avg_risk_score": 1.45,
+    "pct_high_risk_sim": 16.5
+  },
+  "batch_history": [
+    {
+      "batch_id": 0,
+      "active_windows": 4,
+      "processed_at_utc": "2026-12-24T14:11:17.189888+00:00"
+    },
+    {
+      "batch_id": 1,
+      "active_windows": 5,
+      "processed_at_utc": "2026-12-24T14:11:44.491053+00:00"
+    },
+    {
+      "batch_id": 2,
+      "active_windows": 6,
+      "processed_at_utc": "2026-12-24T14:12:10.305855+00:00"
+    },
+    {
+      "batch_id": 3,
+      "active_windows": 7,
+      "processed_at_utc": "2026-12-24T14:12:27.806364+00:00"
+    },
+    {
+      "batch_id": 4,
+      "active_windows": 8,
+      "processed_at_utc": "2026-12-24T14:12:41.126428+00:00"
+    }
+  ],
+  "windows_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\advanced\\streaming\\streaming_windows.csv",
+  "age_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\advanced\\streaming\\streaming_by_age.csv",
+  "events_csv": "C:\\Users\\huawe\\Desktop\\healthrisk_analytics\\reports\\advanced\\streaming\\streaming_recent_events.csv"
+}

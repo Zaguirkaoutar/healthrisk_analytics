@@ -35,7 +35,7 @@ from src.cleaning_config import (
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Pipeline complet HealthRisk Analytics (Partie Kawtar)")
+    parser = argparse.ArgumentParser(description="Pipeline complet HealthRisk Analytics (Partie Kaoutar)")
     parser.add_argument("--skip-download", action="store_true", help="Utilise le fichier local déjà téléchargé.")
     parser.add_argument("--with-codebook", action="store_true", help="Télécharge aussi le codebook officiel CDC.")
     parser.add_argument("--input-xpt", type=Path, default=None, help="Chemin vers un LLCP2023.XPT existant.")
@@ -80,7 +80,7 @@ def main() -> None:
             print(f"[INFO] Parquet brut déjà présent : {RAW_PARQUET_PATH} (conversion ignorée)")
 
     # Partage d'une seule SparkSession pour les étapes Spark (plus rapide !)
-    spark = get_spark_session(app_name="HealthRiskAnalytics_Kawtar_Pipeline")
+    spark = get_spark_session(app_name="HealthRiskAnalytics_Kaoutar_Pipeline")
     try:
         if start_idx <= 1:
             print("\n[ÉTAPE 2/5] Inspection distribuée Spark")

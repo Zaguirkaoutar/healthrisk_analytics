@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Tableau de bord décisionnel Streamlit — HealthRisk Analytics (EMSI 2026/2027)
-Partie KAWTAR : Qualité des données, Traitements RDD / Spark SQL & EDA statistique.
-Intègre également un espace modulaire pour la partie NAWAL (MLlib / GraphX / Streaming).
+Partie KAOUTAR : Qualité des données, Traitements RDD / Spark SQL & EDA statistique.
+Intègre également la section avancée (NAWAL : MLlib / K-Means ; HAJAR : GraphX / Streaming).
 
 Lancement :
     streamlit run dashboard/app.py
@@ -23,7 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from dashboard.nawal_section import render_nawal_section
+from dashboard.advanced_section import render_advanced_section
 from src.cleaning_config import (
     CLEANING_AUDIT_JSON,
     EDA_DIR,
@@ -119,7 +119,7 @@ def render_missing_artifacts_notice() -> None:
         """
         ### Comment générer les données du tableau de bord ?
         1. Placez le fichier officiel CDC `LLCP2023XPT.zip` (ou `LLCP2023.XPT`) dans `data/raw/`, **ou** laissez le script le télécharger.
-        2. Exécutez le pipeline complet de Kawtar :
+        2. Exécutez le pipeline complet de Kaoutar :
         ```bash
         python run_pipeline.py
         ```
@@ -146,15 +146,16 @@ section = st.sidebar.radio(
         "3. Spark RDD & SQL",
         "4. Profils Démographiques (EDA)",
         "5. Mode de vie & Corrélations",
-        "6. Espace Nawal (ML / GraphX / Stream)",
+        "6. MLlib, GraphX & Streaming",
     ],
 )
 
 st.sidebar.divider()
 st.sidebar.markdown(
-    "**Répartition :**\n"
-    "- **Kawtar** : Données, Nettoyage, RDD, Spark SQL, EDA & Dashboard stat.\n"
-    "- **Nawal** : MLlib, GraphX (Scala), Streaming synthétique & Dashboard avancé."
+    "**Répartition (3 membres) :**\n"
+    "- **Kaoutar** : Données, Nettoyage, RDD, Spark SQL, EDA (sections 1–5).\n"
+    "- **Nawal** : MLlib (LR, RF), Comparaison & K-Means.\n"
+    "- **Hajar** : GraphX (Scala), Streaming & Montre en direct."
 )
 st.sidebar.caption("Source : CDC BRFSS 2023 (`LLCP2023.XPT`) — Stockage local Parquet.")
 
@@ -220,7 +221,7 @@ if section.startswith("1."):
             )
             fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
             fig.update_layout(showlegend=False, yaxis_range=[0, max(dist_df["pourcentage"]) * 1.2])
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.info("Fichier `dist_genhlth.csv` indisponible.")
 
@@ -241,7 +242,7 @@ if section.startswith("1."):
             )
             fig2.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
             fig2.update_layout(coloraxis_showscale=False, xaxis_range=[0, max(prev_sorted["prevalence_pct"]) * 1.2])
-            st.plotly_chart(fig2, use_container_width=True)
+            st.plotly_chart(fig2, width="stretch")
         else:
             st.info("Fichier `prevalence_maladies.csv` indisponible.")
 
@@ -271,7 +272,7 @@ if section.startswith("1."):
             labels={"etat": "État / Territoire", metric_choice: "Valeur"},
         )
         fig_st.update_layout(xaxis_tickangle=-40, coloraxis_showscale=False)
-        st.plotly_chart(fig_st, use_container_width=True)
+        st.plotly_chart(fig_st, width="stretch")
 
 
 # ---------------------------------------------------------------------------
@@ -319,10 +320,10 @@ elif section.startswith("2."):
                 color_discrete_sequence=COLOR_SEQ,
             )
             fig_r.update_layout(yaxis={"categoryorder": "total ascending"})
-            st.plotly_chart(fig_r, use_container_width=True)
+            st.plotly_chart(fig_r, width="stretch")
 
         with st.expander("Voir le journal complet des règles de nettoyage"):
-            st.dataframe(rules_df, use_container_width=True)
+            st.dataframe(rules_df, width="stretch")
             st.download_button(
                 "Télécharger le journal (CSV)",
                 data=rules_df.to_csv(index=False).encode("utf-8"),
@@ -342,7 +343,7 @@ elif section.startswith("2."):
             labels={"column": "Variable", "null_pct": "% NULL après nettoyage"},
         )
         fig_n.update_layout(xaxis_tickangle=-45, coloraxis_showscale=False)
-        st.plotly_chart(fig_n, use_container_width=True)
+        st.plotly_chart(fig_n, width="stretch")
 
 
 # ---------------------------------------------------------------------------
@@ -386,7 +387,7 @@ elif section.startswith("3."):
                 )
                 fig_p.update_traces(texttemplate="%{text:.3f} s", textposition="outside")
                 fig_p.update_layout(showlegend=False)
-                st.plotly_chart(fig_p, use_container_width=True)
+                st.plotly_chart(fig_p, width="stretch")
                 st.caption(perf.get("explanation", ""))
 
             st.subheader("Top paires de co-occurrence de maladies chroniques (`flatMap` + `reduceByKey`)")
@@ -406,7 +407,7 @@ elif section.startswith("3."):
                 )
                 fig_co.update_traces(texttemplate="%{text:.2f}%", textposition="outside")
                 fig_co.update_layout(coloraxis_showscale=False)
-                st.plotly_chart(fig_co, use_container_width=True)
+                st.plotly_chart(fig_co, width="stretch")
 
             bmi_agg = rdd_res.get("bmi_stats_aggregate", {})
             if bmi_agg:
@@ -435,7 +436,7 @@ elif section.startswith("3."):
 
             q_df = load_eda_csv(q_meta["csv_file"])
             if q_df is not None:
-                st.dataframe(q_df, use_container_width=True)
+                st.dataframe(q_df, width="stretch")
                 st.download_button(
                     f"Exporter `{q_meta['csv_file']}`",
                     data=q_df.to_csv(index=False).encode("utf-8"),
@@ -483,8 +484,8 @@ elif section.startswith("4."):
                 labels={"tranche_age": "Tranche d'âge", "taux_pct": "Taux déclaré (%)", "indicateur": "Indicateur"},
             )
             fig.update_layout(xaxis_tickangle=-30)
-            st.plotly_chart(fig, use_container_width=True)
-            st.dataframe(age_df, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
+            st.dataframe(age_df, width="stretch")
 
     with t_sex:
         sex_df = load_eda_csv("eda_par_sexe.csv")
@@ -515,8 +516,8 @@ elif section.startswith("4."):
                 title="Comparaison descriptive par sexe",
                 labels={"indicateur": "Indicateur", "taux_pct": "Taux déclaré (%)", "sexe": "Sexe"},
             )
-            st.plotly_chart(fig, use_container_width=True)
-            st.dataframe(sex_df, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
+            st.dataframe(sex_df, width="stretch")
 
     with t_edu:
         edu_df = load_eda_csv("eda_par_education.csv")
@@ -530,8 +531,8 @@ elif section.startswith("4."):
                 title="Indicateurs de santé selon le niveau d'éducation (association descriptive)",
                 labels={"value": "Taux (%)", "niveau_education": "Niveau d'éducation", "variable": "Indicateur"},
             )
-            st.plotly_chart(fig, use_container_width=True)
-            st.dataframe(edu_df, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
+            st.dataframe(edu_df, width="stretch")
 
     with t_inc:
         inc_df = load_eda_csv("eda_par_revenu.csv")
@@ -546,8 +547,8 @@ elif section.startswith("4."):
                 labels={"value": "Taux (%)", "tranche_revenu": "Revenu annuel du foyer", "variable": "Indicateur"},
             )
             fig.update_layout(xaxis_tickangle=-25)
-            st.plotly_chart(fig, use_container_width=True)
-            st.dataframe(inc_df, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
+            st.dataframe(inc_df, width="stretch")
 
 
 # ---------------------------------------------------------------------------
@@ -576,7 +577,7 @@ elif section.startswith("5."):
                     labels={"value": "Taux (%)", "statut_tabac": "", "variable": "Maladie"},
                 )
                 fig.update_layout(xaxis_tickangle=-20)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_b:
             ex_df = load_eda_csv("eda_activite_physique.csv")
@@ -590,7 +591,7 @@ elif section.startswith("5."):
                     title="Activité physique (30j) × indicateurs (%)",
                     labels={"value": "Taux (%)", "activite_physique": "", "variable": "Indicateur"},
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         alc_df = load_eda_csv("eda_alcool_binge.csv")
         if alc_df is not None:
@@ -603,7 +604,7 @@ elif section.startswith("5."):
                 title="Binge drinking (_RFBING6) × indicateurs déclarés (% ou jours)",
                 labels={"value": "Valeur (% ou jours)", "binge_drinking": "Binge drinking déclaré"},
             )
-            st.plotly_chart(fig_s, use_container_width=True)
+            st.plotly_chart(fig_s, width="stretch")
 
     with t_bmi:
         col_l, col_r = st.columns(2)
@@ -620,7 +621,7 @@ elif section.startswith("5."):
                     labels={"value": "Taux (%)", "categorie_imc": "", "variable": "Indicateur"},
                 )
                 fig_b.update_layout(xaxis_tickangle=-20)
-                st.plotly_chart(fig_b, use_container_width=True)
+                st.plotly_chart(fig_b, width="stretch")
 
         with col_r:
             risk_df = load_eda_csv("eda_score_risque_mode_vie.csv")
@@ -634,7 +635,7 @@ elif section.startswith("5."):
                     title="Score cumulé de comportements à risque (0–5) × prévalence (%)",
                     labels={"score_risque": "Score cumulé", "value": "Taux (%)", "variable": "Indicateur"},
                 )
-                st.plotly_chart(fig_rk, use_container_width=True)
+                st.plotly_chart(fig_rk, width="stretch")
 
         sample_df = load_eda_csv("eda_sample_viz.csv")
         if sample_df is not None and "BMI" in sample_df.columns:
@@ -655,7 +656,7 @@ elif section.startswith("5."):
                 color_discrete_sequence=[PRIMARY_COLOR, TEAL_COLOR],
                 labels={"BMI": "Indice de Masse Corporelle (kg/m²)", "count": "Effectif", "SEX_LABEL": "Sexe"},
             )
-            st.plotly_chart(fig_h, use_container_width=True)
+            st.plotly_chart(fig_h, width="stretch")
 
     with t_corr:
         corr_df = load_eda_csv("correlation_matrix.csv")
@@ -674,16 +675,16 @@ elif section.startswith("5."):
                 )
             )
             fig_hm.update_layout(title="Matrice de corrélation de Pearson (calculée via Spark DataFrame.stat.corr)", height=520)
-            st.plotly_chart(fig_hm, use_container_width=True)
+            st.plotly_chart(fig_hm, width="stretch")
 
         stats_df = load_eda_csv("stats_descriptives.csv")
         if stats_df is not None:
             st.subheader("Statistiques descriptives Spark (`DataFrame.summary()`)")
-            st.dataframe(stats_df, use_container_width=True)
+            st.dataframe(stats_df, width="stretch")
 
 
 # ---------------------------------------------------------------------------
 # Section 6 : Espace réservé à Nawal
 # ---------------------------------------------------------------------------
 elif section.startswith("6."):
-    render_nawal_section()
+    render_advanced_section()

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Étape 3 (Kawtar) : Manipulations distribuées avec l'API RDD d'Apache Spark.
+Étape 3 (Kaoutar) : Manipulations distribuées avec l'API RDD d'Apache Spark.
 
 Opérations RDD démontrées explicitement (conformément au cahier des charges) :
   - map, filter, flatMap, mapValues
