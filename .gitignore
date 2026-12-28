@@ -16,5 +16,5 @@ data/raw/LLCP2023.XPT
 *.tmp
 *.part
 target/
-src/nawal_graphx/target/
-data/nawal_streaming/
+src/graphx/target/
+data/streaming/

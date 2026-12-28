@@ -1,6 +1,6 @@
 # Documentation des règles de nettoyage — CDC BRFSS 2023
 
-Ce document trace l'ensemble des règles de nettoyage et de prétraitement implémentées par **Kawtar** dans [`src/clean_data.py`](../src/clean_data.py) et configurées dans [`src/cleaning_config.py`](../src/cleaning_config.py), conformément au **codebook officiel CDC BRFSS 2023** (`LLCP2023.XPT`).
+Ce document trace l'ensemble des règles de nettoyage et de prétraitement implémentées par **Kaoutar** dans [`src/clean_data.py`](../src/clean_data.py) et configurées dans [`src/cleaning_config.py`](../src/cleaning_config.py), conformément au **codebook officiel CDC BRFSS 2023** (`LLCP2023.XPT`).
 
 ## 1. Principe méthodologique
 
